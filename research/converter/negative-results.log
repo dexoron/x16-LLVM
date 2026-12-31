@@ -1,0 +1,8 @@
+PASS bad-magic requires ELF32 little endian
+PASS dynamic-header unsupported program header
+PASS entry-at-null entry outside executable section
+PASS truncated file range outside input
+PASS stack-overlap allocated section out of range
+PASS unsupported-relocation unsupported/out-of-range relocation
+PASS pc-outside-code PC-relative target outside code
+PASS normal 4932

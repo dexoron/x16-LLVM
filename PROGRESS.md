@@ -28,10 +28,11 @@ interleaving and broken system-free selector/segment convention. No full stable
 ABI, arbitrary-source/ELF compatibility, general C conformance, soft floating
 point, general allocation, hardware or cross-host support is asserted.
 
-Repository note: pre-existing staged `.gitmodules`/LLVM gitlink and untracked
-research/planning files belong to the incoming baseline and are preserved.
-Implementation commits select their own files explicitly; research binaries,
-images and `research.zip` are not swept into Git.
+Repository note: the first experimental tag includes the incoming planning
+documents, research sources/textual evidence and pinned LLVM submodule. Generated
+research binaries, disk images, vendor/build trees and `research.zip` remain
+local ignored artifacts. The initial C milestone is taggable; complete A0–A5
+acceptance and stable kernel ABI remain pending.
 
 ## Initial C milestone validation
 

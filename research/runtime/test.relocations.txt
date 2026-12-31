@@ -1,0 +1,67 @@
+There are 9 section headers, starting at offset 0x1cf0:
+
+Section Headers:
+  [Nr] Name              Type            Address  Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            00000000 000000 000000 00      0   0  0
+  [ 1] .text             PROGBITS        00000000 001000 0006a1 00  AX  0   0 16
+  [ 2] .rodata           PROGBITS        000006a4 0016a4 000048 00 AMS  0   0  4
+  [ 3] .data             PROGBITS        000006ec 0016ec 000010 00  WA  0   0  4
+  [ 4] .bss              NOBITS          000006fc 0016fc 000004 00  WA  0   0  4
+  [ 5] .rel.text         REL             00000000 0016fc 000170 08   I  6   1  4
+  [ 6] .symtab           SYMTAB          00000000 00186c 0002a0 10      8  26  4
+  [ 7] .shstrtab         STRTAB          00000000 001b0c 00003e 00      0   0  1
+  [ 8] .strtab           STRTAB          00000000 001b4a 0001a3 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  R (retain), p (processor specific)
+
+Relocation section '.rel.text' at offset 0x16fc contains 46 entries:
+ Offset     Info    Type                Sym. Value  Symbol's Name
+00000003  00001214 R_386_16               000006ec   .data
+00000011  00001b14 R_386_16               000006fc   __bss_start
+00000014  00001c14 R_386_16               00000004   __bss_size
+0000001b  00001b14 R_386_16               000006fc   __bss_start
+0000001e  00001c14 R_386_16               00000004   __bss_size
+00000027  00001a02 R_386_PC32             00000270   main
+00000035  00001214 R_386_16               000006ec   .data
+000000bf  00001114 R_386_16               000006a4   .rodata
+000000ee  00001214 R_386_16               000006ec   .data
+0000011e  00001214 R_386_16               000006ec   .data
+00000162  00001214 R_386_16               000006ec   .data
+00000168  00001214 R_386_16               000006ec   .data
+00000171  00001214 R_386_16               000006ec   .data
+00000178  00001114 R_386_16               000006a4   .rodata
+000001a5  00001114 R_386_16               000006a4   .rodata
+000001b2  00001214 R_386_16               000006ec   .data
+000001ec  00001214 R_386_16               000006ec   .data
+00000230  00001214 R_386_16               000006ec   .data
+00000236  00001214 R_386_16               000006ec   .data
+0000023d  00001214 R_386_16               000006ec   .data
+00000246  00001214 R_386_16               000006ec   .data
+000002ca  00002701 R_386_32               000006fc   uninitialized
+000002d7  00001114 R_386_16               000006a4   .rodata
+000002e0  00001e02 R_386_PC32             00000038   print
+000002ef  00001f02 R_386_PC32             0000004f   emit
+000002f8  00001114 R_386_16               000006a4   .rodata
+00000301  00001e02 R_386_PC32             00000038   print
+00000310  00001f02 R_386_PC32             0000004f   emit
+0000034f  00001f02 R_386_PC32             0000004f   emit
+00000355  00002302 R_386_PC32             000000e9   test_full
+0000038e  00001f02 R_386_PC32             0000004f   emit
+00000394  00002002 R_386_PC32             00000061   test_sys
+000003cd  00001f02 R_386_PC32             0000004f   emit
+000003d3  00002102 R_386_PC32             0000007e   test_timer
+0000040c  00001f02 R_386_PC32             0000004f   emit
+00000412  00002202 R_386_PC32             000000ba   test_tasks
+0000044b  00001f02 R_386_PC32             0000004f   emit
+00000451  00002602 R_386_PC32             0000024a   test_safe
+0000048a  00001f02 R_386_PC32             0000004f   emit
+00000490  00002402 R_386_PC32             00000175   test_esp
+000004c9  00001f02 R_386_PC32             0000004f   emit
+000004cf  00002502 R_386_PC32             000001a2   test_full_yield
+00000508  00001f02 R_386_PC32             0000004f   emit
+0000054d  00002814 R_386_16               000006f4   global
+00000555  00001214 R_386_16               000006ec   .data
+000005ad  00001801 R_386_32               00000000   .text

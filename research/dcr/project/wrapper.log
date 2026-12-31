@@ -1,0 +1,2 @@
+-c ./src/main.c -o /home/dexoron/projects/pros/x16-LLVM/research/dcr/project/target/x86_64-unknown-linux-gnu/debug/obj/main.c.o -ffreestanding -O1 -MMD -MF /home/dexoron/projects/pros/x16-LLVM/research/dcr/project/target/x86_64-unknown-linux-gnu/debug/obj/main.c.d 
+-nostdlib -static /home/dexoron/projects/pros/x16-LLVM/research/dcr/project/target/x86_64-unknown-linux-gnu/debug/obj/main.c.o -o /home/dexoron/projects/pros/x16-LLVM/research/dcr/project/target/x86_64-unknown-linux-gnu/debug/dcrprobe.ple 

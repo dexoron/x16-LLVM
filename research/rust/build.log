@@ -1,0 +1,11 @@
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded rustc-literal-escaper v0.0.8
+  Downloaded rustc-demangle v0.1.28
+  Downloaded addr2line v0.27.1
+  Downloaded gimli v0.34.0
+  Downloaded object v0.39.1
+   Compiling compiler_builtins v0.1.160 (/home/dexoron/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (/home/dexoron/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core)
+   Compiling rustprobe v0.1.0 (/home/dexoron/projects/pros/x16-LLVM/research/rust)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 14.15s

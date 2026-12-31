@@ -1,0 +1,14 @@
+[package]
+name = "dcrprobe"
+version = "0.1.0"
+dcr-version = "0.10.1"
+[build]
+language = "c"
+compiler = "./pros-cc"
+kind = "bin"
+extension = "ple"
+freestanding = true
+roots = ["src"]
+cflags = ["-O1"]
+[toolchain]
+cc = "./pros-cc"

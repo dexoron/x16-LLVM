@@ -1,17 +1,17 @@
 # x16-LLVM experimental SDK
 
+First tagged milestone: **v0.1.0-experimental**. See [CHANGELOG.md](CHANGELOG.md).
+
 Initial freestanding **C integer** SDK for the original x16-PRos. Unmodified
 Clang/LLD 23.1.5, x86 `-m16`, ELF32-i386, checked PLE v1, one common 64 KiB
 CS/DS/SS segment, 80386 minimum. This is not a stable kernel ABI or hosted libc.
 
 On Linux, install Python 3, Clang/LLD/llvm-ar 23.1.5, NASM and GNU objdump.
 The LLVM sources at `third_party/llvm-project` must be pinned to
-`392dfff97d29b59d77e5cac6d4b6ef2585fe7117` for compiler-rt. The existing local
-submodule setup is preserved separately from implementation commits. For a
-fresh SDK clone without it:
+`392dfff97d29b59d77e5cac6d4b6ef2585fe7117` for compiler-rt. Initialize the pinned submodule after cloning:
 
 ```sh
-git clone --branch llvmorg-23.1.5 --depth 1 https://github.com/llvm/llvm-project.git third_party/llvm-project
+git submodule update --init --depth 1 third_party/llvm-project
 python3 scripts/build-sdk.py
 tools/pros-clang -O2 examples/hello-c/main.c -o build/hello.ple
 ```

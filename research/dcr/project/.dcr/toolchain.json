@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "compiler": "./pros-cc",
+  "compilerPath": "/home/dexoron/projects/pros/x16-LLVM/research/dcr/project/pros-cc",
+  "debugger": "lldb",
+  "debuggerPath": "lldb"
+}

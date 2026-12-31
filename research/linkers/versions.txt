@@ -1,0 +1,3 @@
+GNU ld (GNU Binutils) 2.47
+LLD 23.1.5 (compatible with GNU linkers)
+mold 3.0.0 (8de38c35a2df16a25f7ff87ac3ad07156a925beb; compatible with GNU ld)

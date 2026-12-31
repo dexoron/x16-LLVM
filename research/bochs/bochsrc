@@ -1,0 +1,14 @@
+megs: 16
+romimage: file=../source/bochs/bios/BIOS-bochs-legacy
+vgaromimage: file=/usr/share/qemu/vgabios-stdvga.bin
+floppya: 1_44=boundary.img, status=inserted
+boot: floppy
+display_library: nogui
+port_e9_hack: enabled=1
+log: bochs.log
+panic: action=report
+error: action=report
+info: action=report
+debug: action=ignore
+
+pci: enabled=0

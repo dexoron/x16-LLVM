@@ -1,0 +1,337 @@
+
+test.elf:     file format elf32-i386
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	fc                   	cld
+   1:	89 26 5c 03          	mov    WORD PTR ds:0x35c,sp
+			3: R_386_16	.data
+   5:	66 0f b7 e4          	movzx  esp,sp
+   9:	66 83 e4 f0          	and    esp,0xfffffff0
+   d:	06                   	push   es
+   e:	0e                   	push   cs
+   f:	07                   	pop    es
+  10:	bf 63 03             	mov    di,0x363
+			11: R_386_16	__bss_start
+  13:	b9 00 00             	mov    cx,0x0
+			14: R_386_16	__bss_size
+  16:	30 c0                	xor    al,al
+  18:	f3 aa                	rep stos BYTE PTR es:[di],al
+  1a:	07                   	pop    es
+  1b:	66 e8 4f 02 00 00    	calld  270 <main>
+			1d: R_386_PC32	main
+  21:	ba e9 00             	mov    dx,0xe9
+  24:	b0 21                	mov    al,0x21
+  26:	ee                   	out    dx,al
+  27:	66 0f b7 26 5c 03    	movzx  esp,WORD PTR ds:0x35c
+			2b: R_386_16	.data
+  2d:	cb                   	retf
+
+0000002e <print>:
+  2e:	66 55                	push   ebp
+  30:	66 89 e5             	mov    ebp,esp
+  33:	66 56                	push   esi
+  35:	36 67 66 8b 75 08    	mov    esi,DWORD PTR ss:[ebp+0x8]
+  3b:	b4 01                	mov    ah,0x1
+  3d:	cd 21                	int    0x21
+  3f:	66 5e                	pop    esi
+  41:	66 5d                	pop    ebp
+  43:	66 c3                	retd
+
+00000045 <emit>:
+  45:	66 55                	push   ebp
+  47:	66 89 e5             	mov    ebp,esp
+  4a:	ba e9 00             	mov    dx,0xe9
+  4d:	36 67 8a 45 08       	mov    al,BYTE PTR ss:[ebp+0x8]
+  52:	ee                   	out    dx,al
+  53:	66 5d                	pop    ebp
+  55:	66 c3                	retd
+
+00000057 <test_sys>:
+  57:	66 53                	push   ebx
+  59:	66 bb 34 12 b2 a1    	mov    ebx,0xa1b21234
+  5f:	b4 00                	mov    ah,0x0
+  61:	cd 23                	int    0x23
+  63:	66 31 c0             	xor    eax,eax
+  66:	66 81 fb 34 12 b2 a1 	cmp    ebx,0xa1b21234
+  6d:	0f 94 c0             	sete   al
+  70:	66 5b                	pop    ebx
+  72:	66 c3                	retd
+
+00000074 <test_timer>:
+  74:	66 53                	push   ebx
+  76:	66 56                	push   esi
+  78:	06                   	push   es
+  79:	b8 40 00             	mov    ax,0x40
+  7c:	8e c0                	mov    es,ax
+  7e:	26 66 8b 36 6c 00    	mov    esi,DWORD PTR es:0x6c
+  84:	66 bb 78 56 d4 c3    	mov    ebx,0xc3d45678
+  8a:	66 b9 80 f0 fa 02    	mov    ecx,0x2faf080
+
+00000090 <test_timer.loop>:
+  90:	66 49                	dec    ecx
+  92:	75 fc                	jne    90 <test_timer.loop>
+  94:	66 31 c0             	xor    eax,eax
+  97:	26 66 3b 36 6c 00    	cmp    esi,DWORD PTR es:0x6c
+  9d:	74 0a                	je     a9 <test_timer.done>
+  9f:	66 81 fb 78 56 d4 c3 	cmp    ebx,0xc3d45678
+  a6:	0f 94 c0             	sete   al
+
+000000a9 <test_timer.done>:
+  a9:	07                   	pop    es
+  aa:	66 5e                	pop    esi
+  ac:	66 5b                	pop    ebx
+  ae:	66 c3                	retd
+
+000000b0 <test_tasks>:
+  b0:	66 53                	push   ebx
+  b2:	66 56                	push   esi
+  b4:	be 3c 03             	mov    si,0x33c
+			b5: R_386_16	.rodata
+  b7:	b4 11                	mov    ah,0x11
+  b9:	cd 23                	int    0x23
+  bb:	72 19                	jb     d6 <test_tasks.failed>
+  bd:	66 bb 34 12 b2 a1    	mov    ebx,0xa1b21234
+  c3:	b4 13                	mov    ah,0x13
+  c5:	cd 23                	int    0x23
+  c7:	66 31 c0             	xor    eax,eax
+  ca:	66 81 fb 34 12 b2 a1 	cmp    ebx,0xa1b21234
+  d1:	0f 94 c0             	sete   al
+  d4:	eb 03                	jmp    d9 <test_tasks.done>
+
+000000d6 <test_tasks.failed>:
+  d6:	66 31 c0             	xor    eax,eax
+
+000000d9 <test_tasks.done>:
+  d9:	66 5e                	pop    esi
+  db:	66 5b                	pop    ebx
+  dd:	66 c3                	retd
+
+000000df <test_full>:
+  df:	66 60                	pushad
+  e1:	66 89 26 5e 03       	mov    DWORD PTR ds:0x35e,esp
+			e4: R_386_16	.data
+  e6:	66 b8 00 00 b2 a1    	mov    eax,0xa1b20000
+  ec:	66 bb 34 12 b2 b1    	mov    ebx,0xb1b21234
+  f2:	66 b9 45 23 c2 c1    	mov    ecx,0xc1c22345
+  f8:	66 ba 56 34 d2 d1    	mov    edx,0xd1d23456
+  fe:	66 be 67 45 e2 e1    	mov    esi,0xe1e24567
+ 104:	66 bf 78 56 f2 f1    	mov    edi,0xf1f25678
+ 10a:	66 bd 89 67 a3 a2    	mov    ebp,0xa2a36789
+ 110:	cd 23                	int    0x23
+ 112:	c6 06 62 03 00       	mov    BYTE PTR ds:0x362,0x0
+			114: R_386_16	.data
+ 117:	66 3d 01 00 b2 a1    	cmp    eax,0xa1b20001
+ 11d:	75 42                	jne    161 <test_full.finish>
+ 11f:	66 81 fb 34 12 b2 b1 	cmp    ebx,0xb1b21234
+ 126:	75 39                	jne    161 <test_full.finish>
+ 128:	66 81 f9 45 23 c2 c1 	cmp    ecx,0xc1c22345
+ 12f:	75 30                	jne    161 <test_full.finish>
+ 131:	66 81 fa 56 34 d2 d1 	cmp    edx,0xd1d23456
+ 138:	75 27                	jne    161 <test_full.finish>
+ 13a:	66 81 fe 67 45 e2 e1 	cmp    esi,0xe1e24567
+ 141:	75 1e                	jne    161 <test_full.finish>
+ 143:	66 81 ff 78 56 f2 f1 	cmp    edi,0xf1f25678
+ 14a:	75 15                	jne    161 <test_full.finish>
+ 14c:	66 81 fd 89 67 a3 a2 	cmp    ebp,0xa2a36789
+ 153:	75 0c                	jne    161 <test_full.finish>
+ 155:	66 3b 26 5e 03       	cmp    esp,DWORD PTR ds:0x35e
+			158: R_386_16	.data
+ 15a:	75 05                	jne    161 <test_full.finish>
+ 15c:	c6 06 62 03 01       	mov    BYTE PTR ds:0x362,0x1
+			15e: R_386_16	.data
+
+00000161 <test_full.finish>:
+ 161:	66 61                	popad
+ 163:	66 0f b6 06 62 03    	movzx  eax,BYTE PTR ds:0x362
+			167: R_386_16	.data
+ 169:	66 c3                	retd
+
+0000016b <test_esp>:
+ 16b:	66 56                	push   esi
+ 16d:	be 46 03             	mov    si,0x346
+			16e: R_386_16	.rodata
+ 170:	b4 11                	mov    ah,0x11
+ 172:	cd 23                	int    0x23
+ 174:	72 1b                	jb     191 <test_esp.failed>
+ 176:	b4 13                	mov    ah,0x13
+ 178:	cd 23                	int    0x23
+ 17a:	66 89 e0             	mov    eax,esp
+ 17d:	66 c1 e8 10          	shr    eax,0x10
+ 181:	66 0f b7 e4          	movzx  esp,sp
+ 185:	66 85 c0             	test   eax,eax
+ 188:	0f 95 c0             	setne  al
+ 18b:	66 0f b6 c0          	movzx  eax,al
+ 18f:	eb 03                	jmp    194 <test_esp.done>
+
+00000191 <test_esp.failed>:
+ 191:	66 31 c0             	xor    eax,eax
+
+00000194 <test_esp.done>:
+ 194:	66 5e                	pop    esi
+ 196:	66 c3                	retd
+
+00000198 <test_full_yield>:
+ 198:	66 60                	pushad
+ 19a:	be 51 03             	mov    si,0x351
+			19b: R_386_16	.rodata
+ 19d:	b4 11                	mov    ah,0x11
+ 19f:	cd 23                	int    0x23
+ 1a1:	0f 82 8c 00          	jb     231 <test_full_yield.failed>
+ 1a5:	66 89 26 5e 03       	mov    DWORD PTR ds:0x35e,esp
+			1a8: R_386_16	.data
+ 1aa:	66 b8 34 12 b2 a1    	mov    eax,0xa1b21234
+ 1b0:	66 bb 34 12 b2 b1    	mov    ebx,0xb1b21234
+ 1b6:	66 b9 45 23 c2 c1    	mov    ecx,0xc1c22345
+ 1bc:	66 ba 56 34 d2 d1    	mov    edx,0xd1d23456
+ 1c2:	66 be 67 45 e2 e1    	mov    esi,0xe1e24567
+ 1c8:	66 bf 78 56 f2 f1    	mov    edi,0xf1f25678
+ 1ce:	66 bd 89 67 a3 a2    	mov    ebp,0xa2a36789
+ 1d4:	66 60                	pushad
+ 1d6:	b4 13                	mov    ah,0x13
+ 1d8:	cd 23                	int    0x23
+ 1da:	66 0f b7 e4          	movzx  esp,sp
+ 1de:	66 61                	popad
+ 1e0:	c6 06 62 03 00       	mov    BYTE PTR ds:0x362,0x0
+			1e2: R_386_16	.data
+ 1e5:	66 3d 34 12 b2 a1    	cmp    eax,0xa1b21234
+ 1eb:	75 49                	jne    236 <test_full_yield.finish>
+ 1ed:	66 81 fb 34 12 b2 b1 	cmp    ebx,0xb1b21234
+ 1f4:	75 40                	jne    236 <test_full_yield.finish>
+ 1f6:	66 81 f9 45 23 c2 c1 	cmp    ecx,0xc1c22345
+ 1fd:	75 37                	jne    236 <test_full_yield.finish>
+ 1ff:	66 81 fa 56 34 d2 d1 	cmp    edx,0xd1d23456
+ 206:	75 2e                	jne    236 <test_full_yield.finish>
+ 208:	66 81 fe 67 45 e2 e1 	cmp    esi,0xe1e24567
+ 20f:	75 25                	jne    236 <test_full_yield.finish>
+ 211:	66 81 ff 78 56 f2 f1 	cmp    edi,0xf1f25678
+ 218:	75 1c                	jne    236 <test_full_yield.finish>
+ 21a:	66 81 fd 89 67 a3 a2 	cmp    ebp,0xa2a36789
+ 221:	75 13                	jne    236 <test_full_yield.finish>
+ 223:	66 3b 26 5e 03       	cmp    esp,DWORD PTR ds:0x35e
+			226: R_386_16	.data
+ 228:	75 0c                	jne    236 <test_full_yield.finish>
+ 22a:	c6 06 62 03 01       	mov    BYTE PTR ds:0x362,0x1
+			22c: R_386_16	.data
+ 22f:	eb 05                	jmp    236 <test_full_yield.finish>
+
+00000231 <test_full_yield.failed>:
+ 231:	c6 06 62 03 00       	mov    BYTE PTR ds:0x362,0x0
+			233: R_386_16	.data
+
+00000236 <test_full_yield.finish>:
+ 236:	66 61                	popad
+ 238:	66 0f b6 06 62 03    	movzx  eax,BYTE PTR ds:0x362
+			23c: R_386_16	.data
+ 23e:	66 c3                	retd
+
+00000240 <test_safe>:
+ 240:	66 53                	push   ebx
+ 242:	66 bb 34 12 ef be    	mov    ebx,0xbeef1234
+ 248:	66 60                	pushad
+ 24a:	b4 13                	mov    ah,0x13
+ 24c:	cd 23                	int    0x23
+ 24e:	66 61                	popad
+ 250:	66 31 c0             	xor    eax,eax
+ 253:	66 81 fb 34 12 ef be 	cmp    ebx,0xbeef1234
+ 25a:	0f 94 c0             	sete   al
+ 25d:	66 5b                	pop    ebx
+ 25f:	66 c3                	retd
+ 261:	cc                   	int3
+ 262:	cc                   	int3
+ 263:	cc                   	int3
+ 264:	cc                   	int3
+ 265:	cc                   	int3
+ 266:	cc                   	int3
+ 267:	cc                   	int3
+ 268:	cc                   	int3
+ 269:	cc                   	int3
+ 26a:	cc                   	int3
+ 26b:	cc                   	int3
+ 26c:	cc                   	int3
+ 26d:	cc                   	int3
+ 26e:	cc                   	int3
+ 26f:	cc                   	int3
+
+00000270 <main>:
+ 270:	66 55                	push   ebp
+ 272:	66 89 e5             	mov    ebp,esp
+ 275:	66 50                	push   eax
+ 277:	67 66 c7 45 fc 01 02 	mov    DWORD PTR [ebp-0x4],0x4030201
+ 27e:	03 04 
+ 280:	66 6a 07             	pushd  0x7
+ 283:	66 6a 09             	pushd  0x9
+ 286:	66 e8 54 00 00 00    	calld  2e0 <rust_add>
+			288: R_386_PC32	rust_add
+ 28c:	66 83 c4 08          	add    esp,0x8
+ 290:	66 b9 72 00 00 00    	mov    ecx,0x72
+ 296:	66 83 f8 22          	cmp    eax,0x22
+ 29a:	75 26                	jne    2c2 <main+0x52>
+ 29c:	67 66 8d 45 fc       	lea    eax,[ebp-0x4]
+ 2a1:	66 6a 04             	pushd  0x4
+ 2a4:	66 50                	push   eax
+ 2a6:	66 e8 54 00 00 00    	calld  300 <rust_slice_sum>
+			2a8: R_386_PC32	rust_slice_sum
+ 2ac:	66 83 c4 08          	add    esp,0x8
+ 2b0:	66 31 c9             	xor    ecx,ecx
+ 2b3:	66 83 f8 0a          	cmp    eax,0xa
+ 2b7:	0f 95 c1             	setne  cl
+ 2ba:	66 c1 e1 05          	shl    ecx,0x5
+ 2be:	66 83 c9 52          	or     ecx,0x52
+ 2c2:	66 51                	push   ecx
+ 2c4:	66 e8 7b fd ff ff    	calld  45 <emit>
+			2c6: R_386_PC32	emit
+ 2ca:	66 83 c4 04          	add    esp,0x4
+ 2ce:	66 31 c0             	xor    eax,eax
+ 2d1:	66 83 c4 04          	add    esp,0x4
+ 2d5:	66 5d                	pop    ebp
+ 2d7:	66 c3                	retd
+ 2d9:	cc                   	int3
+ 2da:	cc                   	int3
+ 2db:	cc                   	int3
+ 2dc:	cc                   	int3
+ 2dd:	cc                   	int3
+ 2de:	cc                   	int3
+ 2df:	cc                   	int3
+
+000002e0 <rust_add>:
+ 2e0:	67 66 8b 44 24 04    	mov    eax,DWORD PTR [esp+0x4]
+ 2e6:	67 66 8d 04 40       	lea    eax,[eax+eax*2]
+ 2eb:	67 66 03 44 24 08    	add    eax,DWORD PTR [esp+0x8]
+ 2f1:	66 c3                	retd
+ 2f3:	cc                   	int3
+ 2f4:	cc                   	int3
+ 2f5:	cc                   	int3
+ 2f6:	cc                   	int3
+ 2f7:	cc                   	int3
+ 2f8:	cc                   	int3
+ 2f9:	cc                   	int3
+ 2fa:	cc                   	int3
+ 2fb:	cc                   	int3
+ 2fc:	cc                   	int3
+ 2fd:	cc                   	int3
+ 2fe:	cc                   	int3
+ 2ff:	cc                   	int3
+
+00000300 <rust_slice_sum>:
+ 300:	66 56                	push   esi
+ 302:	67 66 8b 4c 24 0c    	mov    ecx,DWORD PTR [esp+0xc]
+ 308:	66 85 c9             	test   ecx,ecx
+ 30b:	74 25                	je     332 <rust_slice_sum+0x32>
+ 30d:	67 66 8b 54 24 08    	mov    edx,DWORD PTR [esp+0x8]
+ 313:	66 31 c0             	xor    eax,eax
+ 316:	8d b4 00 00          	lea    si,[si+0x0]
+ 31a:	8d b4 00 00          	lea    si,[si+0x0]
+ 31e:	66 90                	xchg   eax,eax
+ 320:	67 66 0f b6 32       	movzx  esi,BYTE PTR [edx]
+ 325:	66 01 f0             	add    eax,esi
+ 328:	66 42                	inc    edx
+ 32a:	66 49                	dec    ecx
+ 32c:	75 f2                	jne    320 <rust_slice_sum+0x20>
+ 32e:	66 5e                	pop    esi
+ 330:	66 c3                	retd
+ 332:	66 31 c0             	xor    eax,eax
+ 335:	66 5e                	pop    esi
+ 337:	66 c3                	retd

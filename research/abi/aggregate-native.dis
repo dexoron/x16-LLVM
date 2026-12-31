@@ -1,0 +1,56 @@
+
+research/abi/aggregate-native.o:     file format elf32-i386
+
+
+Disassembly of section .text:
+
+00000000 <transform>:
+   0:	66 55                	push   ebp
+   2:	66 89 e5             	mov    ebp,esp
+   5:	66 57                	push   edi
+   7:	66 56                	push   esi
+   9:	67 66 8b 45 08       	mov    eax,DWORD PTR [ebp+0x8]
+   e:	67 66 8b 4d 14       	mov    ecx,DWORD PTR [ebp+0x14]
+  13:	67 66 8b 55 10       	mov    edx,DWORD PTR [ebp+0x10]
+  18:	67 66 8b 75 18       	mov    esi,DWORD PTR [ebp+0x18]
+  1d:	67 66 8b 7d 0c       	mov    edi,DWORD PTR [ebp+0xc]
+  22:	66 01 f7             	add    edi,esi
+  25:	67 66 89 38          	mov    DWORD PTR [eax],edi
+  29:	66 29 f2             	sub    edx,esi
+  2c:	67 66 89 50 04       	mov    DWORD PTR [eax+0x4],edx
+  31:	66 01 c9             	add    ecx,ecx
+  34:	67 66 89 48 08       	mov    DWORD PTR [eax+0x8],ecx
+  39:	66 5e                	pop    esi
+  3b:	66 5f                	pop    edi
+  3d:	66 5d                	pop    ebp
+  3f:	66 c2 04 00          	retd   0x4
+  43:	8d b4 00 00          	lea    si,[si+0x0]
+  47:	8d b4 00 00          	lea    si,[si+0x0]
+  4b:	8d b4 00 00          	lea    si,[si+0x0]
+  4f:	90                   	nop
+
+00000050 <varsum>:
+  50:	66 55                	push   ebp
+  52:	66 89 e5             	mov    ebp,esp
+  55:	66 50                	push   eax
+  57:	67 66 8b 4d 08       	mov    ecx,DWORD PTR [ebp+0x8]
+  5c:	67 66 8d 45 0c       	lea    eax,[ebp+0xc]
+  61:	67 66 89 45 fc       	mov    DWORD PTR [ebp-0x4],eax
+  66:	66 85 c9             	test   ecx,ecx
+  69:	7e 29                	jle    94 <varsum+0x44>
+  6b:	67 66 8b 55 fc       	mov    edx,DWORD PTR [ebp-0x4]
+  70:	66 83 c2 04          	add    edx,0x4
+  74:	66 31 c0             	xor    eax,eax
+  77:	8d b4 00 00          	lea    si,[si+0x0]
+  7b:	8d b4 00 00          	lea    si,[si+0x0]
+  7f:	90                   	nop
+  80:	67 66 89 55 fc       	mov    DWORD PTR [ebp-0x4],edx
+  85:	67 66 03 42 fc       	add    eax,DWORD PTR [edx-0x4]
+  8a:	66 83 c2 04          	add    edx,0x4
+  8e:	66 49                	dec    ecx
+  90:	75 ee                	jne    80 <varsum+0x30>
+  92:	eb 03                	jmp    97 <varsum+0x47>
+  94:	66 31 c0             	xor    eax,eax
+  97:	66 83 c4 04          	add    esp,0x4
+  9b:	66 5d                	pop    ebp
+  9d:	66 c3                	retd

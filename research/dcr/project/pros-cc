@@ -1,0 +1,22 @@
+#!/bin/bash
+set -eu
+printf '%q ' "$@" >> wrapper.log
+printf '\n' >> wrapper.log
+here=$(cd "$(dirname "$0")" && pwd)
+case " $* " in
+  *' -c '*)
+    args=()
+    for arg in "$@"; do case "$arg" in --target=*) ;; *) args+=("$arg");; esac; done
+    exec clang -target i386-unknown-none-elf -m16 -march=i386 -ffreestanding -fno-pic -fno-stack-protector -fno-asynchronous-unwind-tables "${args[@]}";;
+  *)
+    args=(); output=''; take=0
+    for arg in "$@"; do
+      if [ "$take" = 1 ]; then output="$arg"; take=0; continue; fi
+      case "$arg" in -o) take=1;; *.o|*.a) args+=("$arg");; esac
+    done
+    [ -n "$output" ] || exit 1
+    nasm -f elf32 "$here/../../runtime/crt.asm" -o "$here/crt.o"
+    ld.lld -m elf_i386 -T "$here/../../runtime/link.ld" "$here/crt.o" "${args[@]}" -o "$here/out.elf"
+    llvm-objcopy -O binary "$here/out.elf" "$here/out.bin"
+    python3 "$here/../../runtime/pack.py" "$here/out.bin" "$output";;
+esac

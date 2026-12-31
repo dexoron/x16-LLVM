@@ -1,0 +1,19 @@
+# Changelog
+
+## v0.1.0-experimental
+
+First working freestanding integer C milestone for the original x16-PRos.
+
+- Unmodified Clang/LLD 23.1.5, ELF32-i386, checked PLE v1 conversion.
+- Native CRT, bounded argument copy, BSS initialization and native return.
+- Minimal memory functions, source-built integer compiler-rt, text and version API.
+- Strict standalone driver with compile modes, object provenance and saved evidence.
+- Explicit 16-byte call alignment, C/NASM ABI and independent numerical tests.
+- QEMU and Bochs i386 execution at six optimization levels and two load bases;
+  negative-result/timeout detection and Bochs segment-limit regression.
+- Planning/research sources and pinned LLVM submodule included in repository.
+
+Experimental limitations: one common 64 KiB segment, 80386 minimum, integer C,
+no private heap yet, no general libc, files/blocking/scheduling API, C++/Rust
+qualification, cross-host packaging or physical-hardware qualification. Complete
+A0–A5 gates and stable asynchronous/kernel ABI remain open. See PROGRESS.md.

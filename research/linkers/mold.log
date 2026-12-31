@@ -1,0 +1,2 @@
+mold: fatal: ../converter/link.ld:2: ENTRY(_start)
+                                     ^ unknown linker script token

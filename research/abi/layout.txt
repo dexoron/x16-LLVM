@@ -1,0 +1,14 @@
+_Bool: size=1, align=1
+char: size=1, align=1
+short: size=2, align=2
+int: size=4, align=4
+long: size=4, align=4
+long long: size=8, align=4
+float: size=4, align=4
+double: size=8, align=4
+long double: size=12, align=4
+void*: size=4, align=4
+enum: size=4, align=4
+struct layout: size=12, align=4
+union mix: size=8, align=4
+struct member offsets: 0 4 8

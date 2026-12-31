@@ -1,0 +1,952 @@
+cd iodev && \
+make  libiodev.a
+cd iodev/display && \
+make  libdisplay.a
+cd iodev/hdimage && \
+make  libhdimage.a
+cd cpu && \
+make  libcpu.a
+make[1]: Entering directory '/home/dexoron/projects/pros/x16-LLVM/research/bochs/build/iodev/hdimage'
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/iodev/hdimage/.. -I../../../source/bochs/iodev/hdimage/../.. -I../../instrument/stubs -I../../../source/bochs/iodev/hdimage/../../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../../source/bochs/iodev/hdimage/hdimage.cc -o hdimage.o
+make[1]: Entering directory '/home/dexoron/projects/pros/x16-LLVM/research/bochs/build/iodev/display'
+g++ -std=gnu++11 -c   -I.. -I../.. -I../../../source/bochs/iodev/display/.. -I../../../source/bochs/iodev/display/../.. -I../../instrument/stubs -I../../../source/bochs/iodev/display/../../instrument/stubs -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../../source/bochs/iodev/display/vga.cc -o vga.o
+make[1]: Entering directory '/home/dexoron/projects/pros/x16-LLVM/research/bochs/build/iodev'
+g++ -std=gnu++11 -c  -I.. -I../../source/bochs/iodev/.. -I../instrument/stubs -I../../source/bochs/iodev/../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../source/bochs/iodev/devices.cc -o devices.o
+make[1]: Entering directory '/home/dexoron/projects/pros/x16-LLVM/research/bochs/build/cpu'
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/init.cc -o init.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/cpu.cc -o cpu.o
+g++ -std=gnu++11 -c   -I.. -I../.. -I../../../source/bochs/iodev/display/.. -I../../../source/bochs/iodev/display/../.. -I../../instrument/stubs -I../../../source/bochs/iodev/display/../../instrument/stubs -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../../source/bochs/iodev/display/vgacore.cc -o vgacore.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/iodev/hdimage/.. -I../../../source/bochs/iodev/hdimage/../.. -I../../instrument/stubs -I../../../source/bochs/iodev/hdimage/../../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../../source/bochs/iodev/hdimage/cdrom.cc -o cdrom.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/event.cc -o event.o
+g++ -std=gnu++11 -c  -I.. -I../../source/bochs/iodev/.. -I../instrument/stubs -I../../source/bochs/iodev/../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../source/bochs/iodev/virt_timer.cc -o virt_timer.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/iodev/hdimage/.. -I../../../source/bochs/iodev/hdimage/../.. -I../../instrument/stubs -I../../../source/bochs/iodev/hdimage/../../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../../source/bochs/iodev/hdimage/cdrom_misc.cc -o cdrom_misc.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/icache.cc -o icache.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/iodev/hdimage/.. -I../../../source/bochs/iodev/hdimage/../.. -I../../instrument/stubs -I../../../source/bochs/iodev/hdimage/../../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../../source/bochs/iodev/hdimage/vbox.cc -o vbox.o
+g++ -std=gnu++11 -c  -I.. -I../../source/bochs/iodev/.. -I../instrument/stubs -I../../source/bochs/iodev/../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../source/bochs/iodev/slowdown_timer.cc -o slowdown_timer.o
+g++ -std=gnu++11 -c  -I.. -I../../source/bochs/iodev/.. -I../instrument/stubs -I../../source/bochs/iodev/../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../source/bochs/iodev/pic.cc -o pic.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/iodev/hdimage/.. -I../../../source/bochs/iodev/hdimage/../.. -I../../instrument/stubs -I../../../source/bochs/iodev/hdimage/../../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../../source/bochs/iodev/hdimage/vmware3.cc -o vmware3.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/decoder/fetchdecode32.cc -o decoder/fetchdecode32.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/iodev/hdimage/.. -I../../../source/bochs/iodev/hdimage/../.. -I../../instrument/stubs -I../../../source/bochs/iodev/hdimage/../../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../../source/bochs/iodev/hdimage/vmware4.cc -o vmware4.o
+g++ -std=gnu++11 -c  -I.. -I../../source/bochs/iodev/.. -I../instrument/stubs -I../../source/bochs/iodev/../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../source/bochs/iodev/pit.cc -o pit.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/iodev/hdimage/.. -I../../../source/bochs/iodev/hdimage/../.. -I../../instrument/stubs -I../../../source/bochs/iodev/hdimage/../../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../../source/bochs/iodev/hdimage/vpc.cc -o vpc.o
+g++ -std=gnu++11 -c   -I.. -I../.. -I../../../source/bochs/iodev/display/.. -I../../../source/bochs/iodev/display/../.. -I../../instrument/stubs -I../../../source/bochs/iodev/display/../../instrument/stubs -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../../source/bochs/iodev/display/ddc.cc -o ddc.o
+g++ -std=gnu++11 -c  -I.. -I../../source/bochs/iodev/.. -I../instrument/stubs -I../../source/bochs/iodev/../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../source/bochs/iodev/fw_cfg.cc -o fw_cfg.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/iodev/hdimage/.. -I../../../source/bochs/iodev/hdimage/../.. -I../../instrument/stubs -I../../../source/bochs/iodev/hdimage/../../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../../source/bochs/iodev/hdimage/vhdx.cc -o vhdx.o
+rm -f  libdisplay.a
+ar rv libdisplay.a  vga.o  vgacore.o ddc.o 
+ar: creating libdisplay.a
+a - vga.o
+a - vgacore.o
+a - ddc.o
+ranlib libdisplay.a
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/decoder/fetchdecode_opmap_0f38.cc -o decoder/fetchdecode_opmap_0f38.o
+make[1]: Leaving directory '/home/dexoron/projects/pros/x16-LLVM/research/bochs/build/iodev/display'
+echo done
+done
+cd cpu/cpudb && \
+make  libcpudb.a
+make[1]: Entering directory '/home/dexoron/projects/pros/x16-LLVM/research/bochs/build/cpu/cpudb'
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/cpudb/.. -I../../../source/bochs/cpu/cpudb/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/cpudb/../../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/cpudb/intel/i486dx4.cc -o intel/i486dx4.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/decoder/fetchdecode_opmap_0f3a.cc -o decoder/fetchdecode_opmap_0f3a.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/decoder/fetchdecode_opmap_avx.cc -o decoder/fetchdecode_opmap_avx.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/decoder/fetchdecode_opmap_xop.cc -o decoder/fetchdecode_opmap_xop.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/decoder/fetchdecode_opmap_evex.cc -o decoder/fetchdecode_opmap_evex.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/access.cc -o access.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/cpudb/.. -I../../../source/bochs/cpu/cpudb/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/cpudb/../../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/cpudb/intel/pentium.cc -o intel/pentium.o
+g++ -std=gnu++11 -c  -I.. -I../../source/bochs/iodev/.. -I../instrument/stubs -I../../source/bochs/iodev/../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../source/bochs/iodev/serial.cc -o serial.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/iodev/hdimage/.. -I../../../source/bochs/iodev/hdimage/../.. -I../../instrument/stubs -I../../../source/bochs/iodev/hdimage/../../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../../source/bochs/iodev/hdimage/vvfat.cc -o vvfat.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/cpudb/.. -I../../../source/bochs/cpu/cpudb/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/cpudb/../../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/cpudb/intel/pentium_mmx.cc -o intel/pentium_mmx.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/access2.cc -o access2.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/cpudb/.. -I../../../source/bochs/cpu/cpudb/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/cpudb/../../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/cpudb/intel/p2_klamath.cc -o intel/p2_klamath.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/cpudb/.. -I../../../source/bochs/cpu/cpudb/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/cpudb/../../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/cpudb/intel/p3_katmai.cc -o intel/p3_katmai.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/cpudb/.. -I../../../source/bochs/cpu/cpudb/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/cpudb/../../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/cpudb/intel/p4_willamette.cc -o intel/p4_willamette.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/cpudb/.. -I../../../source/bochs/cpu/cpudb/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/cpudb/../../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/cpudb/intel/p4_prescott_celeron_336.cc -o intel/p4_prescott_celeron_336.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/shift16.cc -o shift16.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/cpudb/.. -I../../../source/bochs/cpu/cpudb/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/cpudb/../../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/cpudb/intel/atom_n270.cc -o intel/atom_n270.o
+g++ -std=gnu++11 -c  -I.. -I../../source/bochs/iodev/.. -I../instrument/stubs -I../../source/bochs/iodev/../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../source/bochs/iodev/parallel.cc -o parallel.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/cpudb/.. -I../../../source/bochs/cpu/cpudb/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/cpudb/../../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/cpudb/intel/core_duo_t2400_yonah.cc -o intel/core_duo_t2400_yonah.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/iodev/hdimage/.. -I../../../source/bochs/iodev/hdimage/../.. -I../../instrument/stubs -I../../../source/bochs/iodev/hdimage/../../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../../source/bochs/iodev/hdimage/crc32c.cc -o crc32c.o
+rm -f  libhdimage.a
+ar rv libhdimage.a hdimage.o cdrom.o cdrom_misc.o vbox.o vmware3.o vmware4.o vpc.o vhdx.o vvfat.o crc32c.o
+ar: creating libhdimage.a
+a - hdimage.o
+a - cdrom.o
+a - cdrom_misc.o
+a - vbox.o
+a - vmware3.o
+a - vmware4.o
+a - vpc.o
+a - vhdx.o
+a - vvfat.o
+a - crc32c.o
+ranlib libhdimage.a
+make[1]: Leaving directory '/home/dexoron/projects/pros/x16-LLVM/research/bochs/build/iodev/hdimage'
+echo done
+done
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/cpudb/.. -I../../../source/bochs/cpu/cpudb/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/cpudb/../../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/cpudb/intel/core2_penryn_t9600.cc -o intel/core2_penryn_t9600.o
+g++ -std=gnu++11 -c  -I.. -I../../source/bochs/iodev/.. -I../instrument/stubs -I../../source/bochs/iodev/../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../source/bochs/iodev/floppy.cc -o floppy.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/logical16.cc -o logical16.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/ctrl_xfer32.cc -o ctrl_xfer32.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/cpudb/.. -I../../../source/bochs/cpu/cpudb/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/cpudb/../../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/cpudb/intel/corei5_lynnfield_750.cc -o intel/corei5_lynnfield_750.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/cpudb/.. -I../../../source/bochs/cpu/cpudb/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/cpudb/../../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/cpudb/intel/corei5_arrandale_m520.cc -o intel/corei5_arrandale_m520.o
+g++ -std=gnu++11 -c  -I.. -I../../source/bochs/iodev/.. -I../instrument/stubs -I../../source/bochs/iodev/../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../source/bochs/iodev/keyboard.cc -o keyboard.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/cpudb/.. -I../../../source/bochs/cpu/cpudb/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/cpudb/../../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/cpudb/intel/corei7_sandy_bridge_2600K.cc -o intel/corei7_sandy_bridge_2600K.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/ctrl_xfer16.cc -o ctrl_xfer16.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/cpudb/.. -I../../../source/bochs/cpu/cpudb/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/cpudb/../../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/cpudb/intel/corei7_ivy_bridge_3770K.cc -o intel/corei7_ivy_bridge_3770K.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/cpudb/.. -I../../../source/bochs/cpu/cpudb/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/cpudb/../../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/cpudb/intel/corei7_haswell_4770.cc -o intel/corei7_haswell_4770.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/cpudb/.. -I../../../source/bochs/cpu/cpudb/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/cpudb/../../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/cpudb/intel/broadwell_ult.cc -o intel/broadwell_ult.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/mmx.cc -o mmx.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/cpudb/.. -I../../../source/bochs/cpu/cpudb/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/cpudb/../../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/cpudb/intel/corei7_skylake-x.cc -o intel/corei7_skylake-x.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/3dnow.cc -o 3dnow.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/cpudb/.. -I../../../source/bochs/cpu/cpudb/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/cpudb/../../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/cpudb/intel/corei3_cnl.cc -o intel/corei3_cnl.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/3dnow_rcp.cc -o 3dnow_rcp.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/fpu_emu.cc -o fpu_emu.o
+g++ -std=gnu++11 -c  -I.. -I../../source/bochs/iodev/.. -I../instrument/stubs -I../../source/bochs/iodev/../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../source/bochs/iodev/biosdev.cc -o biosdev.o
+g++ -std=gnu++11 -c  -I.. -I../../source/bochs/iodev/.. -I../instrument/stubs -I../../source/bochs/iodev/../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../source/bochs/iodev/cmos.cc -o cmos.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/cpudb/.. -I../../../source/bochs/cpu/cpudb/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/cpudb/../../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/cpudb/intel/corei7_icelake-u.cc -o intel/corei7_icelake-u.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/sse.cc -o sse.o
+cd memory && \
+make  libmemory.a
+make[1]: Entering directory '/home/dexoron/projects/pros/x16-LLVM/research/bochs/build/memory'
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/memory/.. -I../instrument/stubs -I../../source/bochs/memory/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/memory/memory.cc -o memory.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/cpudb/.. -I../../../source/bochs/cpu/cpudb/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/cpudb/../../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/cpudb/intel/tigerlake.cc -o intel/tigerlake.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/sse_move.cc -o sse_move.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/cpudb/.. -I../../../source/bochs/cpu/cpudb/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/cpudb/../../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/cpudb/intel/sapphire_rapids.cc -o intel/sapphire_rapids.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/sse_pfp.cc -o sse_pfp.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/memory/.. -I../instrument/stubs -I../../source/bochs/memory/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/memory/memory_stub.cc -o memory_stub.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/cpudb/.. -I../../../source/bochs/cpu/cpudb/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/cpudb/../../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/cpudb/intel/arrow_lake.cc -o intel/arrow_lake.o
+g++ -std=gnu++11 -c  -I.. -I../../source/bochs/iodev/.. -I../instrument/stubs -I../../source/bochs/iodev/../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../source/bochs/iodev/harddrv.cc -o harddrv.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/sse_rcp.cc -o sse_rcp.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/cpudb/.. -I../../../source/bochs/cpu/cpudb/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/cpudb/../../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/cpudb/intel/wildcat_lake.cc -o intel/wildcat_lake.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/sse_string.cc -o sse_string.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/memory/.. -I../instrument/stubs -I../../source/bochs/memory/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/memory/misc_mem.cc -o misc_mem.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/cpudb/.. -I../../../source/bochs/cpu/cpudb/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/cpudb/../../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/cpudb/amd/amd_k6_2_chomper.cc -o amd/amd_k6_2_chomper.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/xsave.cc -o xsave.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/cpudb/.. -I../../../source/bochs/cpu/cpudb/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/cpudb/../../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/cpudb/amd/athlon_xp.cc -o amd/athlon_xp.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/aes.cc -o aes.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/cpudb/.. -I../../../source/bochs/cpu/cpudb/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/cpudb/../../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/cpudb/amd/athlon64_clawhammer.cc -o amd/athlon64_clawhammer.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/gf2.cc -o gf2.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/cpudb/.. -I../../../source/bochs/cpu/cpudb/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/cpudb/../../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/cpudb/amd/athlon64_venice.cc -o amd/athlon64_venice.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/sha.cc -o sha.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/cpudb/.. -I../../../source/bochs/cpu/cpudb/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/cpudb/../../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/cpudb/amd/turion64_tyler.cc -o amd/turion64_tyler.o
+rm -f  libmemory.a
+ar rv libmemory.a memory.o memory_stub.o misc_mem.o
+ar: creating libmemory.a
+a - memory.o
+a - memory_stub.o
+a - misc_mem.o
+ranlib libmemory.a
+make[1]: Leaving directory '/home/dexoron/projects/pros/x16-LLVM/research/bochs/build/memory'
+echo done
+done
+cd gui && \
+make  libgui.a
+make[1]: Entering directory '/home/dexoron/projects/pros/x16-LLVM/research/bochs/build/gui'
+g++ -std=gnu++11 -c  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -I.. -I../../source/bochs/gui/.. -I../iodev -I../../source/bochs/gui/../iodev -I../instrument/stubs -I../../source/bochs/gui/../instrument/stubs -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES     ../../source/bochs/gui/keymap.cc -o keymap.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/sha512.cc -o sha512.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/cpudb/.. -I../../../source/bochs/cpu/cpudb/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/cpudb/../../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/cpudb/amd/phenomx3_8650_toliman.cc -o amd/phenomx3_8650_toliman.o
+g++ -std=gnu++11 -c  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -I.. -I../../source/bochs/gui/.. -I../iodev -I../../source/bochs/gui/../iodev -I../instrument/stubs -I../../source/bochs/gui/../instrument/stubs -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES     ../../source/bochs/gui/gui.cc -o gui.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/cpudb/.. -I../../../source/bochs/cpu/cpudb/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/cpudb/../../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/cpudb/amd/trinity_apu.cc -o amd/trinity_apu.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/sm3.cc -o sm3.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/cpudb/.. -I../../../source/bochs/cpu/cpudb/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/cpudb/../../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/cpudb/amd/zambezi.cc -o amd/zambezi.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/sm4.cc -o sm4.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/cpudb/.. -I../../../source/bochs/cpu/cpudb/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/cpudb/../../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/cpudb/amd/ryzen.cc -o amd/ryzen.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/svm.cc -o svm.o
+rm -f  libcpudb.a
+ar rv libcpudb.a intel/i486dx4.o intel/pentium.o intel/pentium_mmx.o intel/p2_klamath.o intel/p3_katmai.o intel/p4_willamette.o intel/p4_prescott_celeron_336.o intel/atom_n270.o intel/core_duo_t2400_yonah.o intel/core2_penryn_t9600.o intel/corei5_lynnfield_750.o intel/corei5_arrandale_m520.o intel/corei7_sandy_bridge_2600K.o intel/corei7_ivy_bridge_3770K.o intel/corei7_haswell_4770.o intel/broadwell_ult.o intel/corei7_skylake-x.o intel/corei3_cnl.o intel/corei7_icelake-u.o intel/tigerlake.o intel/sapphire_rapids.o intel/arrow_lake.o intel/wildcat_lake.o amd/amd_k6_2_chomper.o amd/athlon_xp.o amd/athlon64_clawhammer.o amd/athlon64_venice.o amd/turion64_tyler.o amd/phenomx3_8650_toliman.o amd/trinity_apu.o amd/zambezi.o amd/ryzen.o
+ar: creating libcpudb.a
+a - intel/i486dx4.o
+a - intel/pentium.o
+a - intel/pentium_mmx.o
+a - intel/p2_klamath.o
+a - intel/p3_katmai.o
+a - intel/p4_willamette.o
+a - intel/p4_prescott_celeron_336.o
+a - intel/atom_n270.o
+a - intel/core_duo_t2400_yonah.o
+a - intel/core2_penryn_t9600.o
+a - intel/corei5_lynnfield_750.o
+a - intel/corei5_arrandale_m520.o
+a - intel/corei7_sandy_bridge_2600K.o
+a - intel/corei7_ivy_bridge_3770K.o
+a - intel/corei7_haswell_4770.o
+a - intel/broadwell_ult.o
+a - intel/corei7_skylake-x.o
+a - intel/corei3_cnl.o
+a - intel/corei7_icelake-u.o
+a - intel/tigerlake.o
+a - intel/sapphire_rapids.o
+a - intel/arrow_lake.o
+a - intel/wildcat_lake.o
+a - amd/amd_k6_2_chomper.o
+a - amd/athlon_xp.o
+a - amd/athlon64_clawhammer.o
+a - amd/athlon64_venice.o
+a - amd/turion64_tyler.o
+a - amd/phenomx3_8650_toliman.o
+a - amd/trinity_apu.o
+a - amd/zambezi.o
+a - amd/ryzen.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/vmx.cc -o vmx.o
+ranlib libcpudb.a
+make[1]: Leaving directory '/home/dexoron/projects/pros/x16-LLVM/research/bochs/build/cpu/cpudb'
+echo done
+done
+g++ -std=gnu++11 -c -I. -I../source/bochs/. -Iinstrument/stubs -I../source/bochs/instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES      -DBX_SHARE_PATH='"/usr/local/share/bochs"' ../source/bochs/logio.cc -o logio.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/vmcs.cc -o vmcs.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/vmexit.cc -o vmexit.o
+g++ -std=gnu++11 -c  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -I.. -I../../source/bochs/gui/.. -I../iodev -I../../source/bochs/gui/../iodev -I../instrument/stubs -I../../source/bochs/gui/../instrument/stubs -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES     ../../source/bochs/gui/siminterface.cc -o siminterface.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/vmfunc.cc -o vmfunc.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/soft_int.cc -o soft_int.o
+g++ -std=gnu++11 -c -I. -I../source/bochs/. -Iinstrument/stubs -I../source/bochs/instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES      -DBX_SHARE_PATH='"/usr/local/share/bochs"' ../source/bochs/main.cc -o main.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/apic.cc -o apic.o
+g++ -std=gnu++11 -c  -I.. -I../../source/bochs/iodev/.. -I../instrument/stubs -I../../source/bochs/iodev/../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../source/bochs/iodev/dma.cc -o dma.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/bcd.cc -o bcd.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/mult16.cc -o mult16.o
+g++ -std=gnu++11 -c  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -I.. -I../../source/bochs/gui/.. -I../iodev -I../../source/bochs/gui/../iodev -I../instrument/stubs -I../../source/bochs/gui/../instrument/stubs -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES     ../../source/bochs/gui/paramtree.cc -o paramtree.o
+g++ -std=gnu++11 -c  -I.. -I../../source/bochs/iodev/.. -I../instrument/stubs -I../../source/bochs/iodev/../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../source/bochs/iodev/unmapped.cc -o unmapped.o
+g++ -std=gnu++11 -c  -I.. -I../../source/bochs/iodev/.. -I../instrument/stubs -I../../source/bochs/iodev/../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../source/bochs/iodev/extfpuirq.cc -o extfpuirq.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/tasking.cc -o tasking.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/shift32.cc -o shift32.o
+g++ -std=gnu++11 -c  -I.. -I../../source/bochs/iodev/.. -I../instrument/stubs -I../../source/bochs/iodev/../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../source/bochs/iodev/speaker.cc -o speaker.o
+g++ -std=gnu++11 -c  -I.. -I../../source/bochs/iodev/.. -I../instrument/stubs -I../../source/bochs/iodev/../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../source/bochs/iodev/ioapic.cc -o ioapic.o
+g++ -std=gnu++11 -c  -I.. -I../../source/bochs/iodev/.. -I../instrument/stubs -I../../source/bochs/iodev/../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../source/bochs/iodev/pci.cc -o pci.o
+g++ -std=gnu++11 -c -I. -I../source/bochs/. -Iinstrument/stubs -I../source/bochs/instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES      -DBX_SHARE_PATH='"/usr/local/share/bochs"' ../source/bochs/config.cc -o config.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/shift8.cc -o shift8.o
+g++ -std=gnu++11 -c  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -I.. -I../../source/bochs/gui/.. -I../iodev -I../../source/bochs/gui/../iodev -I../instrument/stubs -I../../source/bochs/gui/../instrument/stubs -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES     ../../source/bochs/gui/nogui.cc -o nogui.o
+g++ -std=gnu++11 -c  -I.. -I../../source/bochs/iodev/.. -I../instrument/stubs -I../../source/bochs/iodev/../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../source/bochs/iodev/pci2isa.cc -o pci2isa.o
+g++ -std=gnu++11 -c  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -I.. -I../../source/bochs/gui/.. -I../iodev -I../../source/bochs/gui/../iodev -I../instrument/stubs -I../../source/bochs/gui/../instrument/stubs -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES     ../../source/bochs/gui/textconfig.cc -o textconfig.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/arith8.cc -o arith8.o
+g++ -std=gnu++11 -c  -I.. -I../../source/bochs/iodev/.. -I../instrument/stubs -I../../source/bochs/iodev/../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../source/bochs/iodev/pci_ide.cc -o pci_ide.o
+rm -f  libgui.a
+ar rv libgui.a keymap.o gui.o siminterface.o paramtree.o   nogui.o textconfig.o 
+ar: creating libgui.a
+a - keymap.o
+a - gui.o
+a - siminterface.o
+a - paramtree.o
+a - nogui.o
+a - textconfig.o
+ranlib libgui.a
+make[1]: Leaving directory '/home/dexoron/projects/pros/x16-LLVM/research/bochs/build/gui'
+echo done
+done
+g++ -std=gnu++11 -c  -I.. -I../../source/bochs/iodev/.. -I../instrument/stubs -I../../source/bochs/iodev/../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../source/bochs/iodev/acpi.cc -o acpi.o
+g++ -std=gnu++11 -c -I. -I../source/bochs/. -Iinstrument/stubs -I../source/bochs/instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES      -DBX_SHARE_PATH='"/usr/local/share/bochs"' ../source/bochs/pc_system.cc -o pc_system.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/stack.cc -o stack.o
+g++ -std=gnu++11 -c  -I.. -I../../source/bochs/iodev/.. -I../instrument/stubs -I../../source/bochs/iodev/../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../source/bochs/iodev/hpet.cc -o hpet.o
+g++ -std=gnu++11 -c  -I.. -I../../source/bochs/iodev/.. -I../instrument/stubs -I../../source/bochs/iodev/../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../source/bochs/iodev/acpi_tables.cc -o acpi_tables.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/stack16.cc -o stack16.o
+g++ -std=gnu++11 -c  -I.. -I../../source/bochs/iodev/.. -I../instrument/stubs -I../../source/bochs/iodev/../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../source/bochs/iodev/pit82c54.cc -o pit82c54.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/protect_ctrl.cc -o protect_ctrl.o
+g++ -std=gnu++11 -c -I. -I../source/bochs/. -Iinstrument/stubs -I../source/bochs/instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES      -DBX_SHARE_PATH='"/usr/local/share/bochs"' ../source/bochs/osdep.cc -o osdep.o
+g++ -std=gnu++11 -c  -I.. -I../../source/bochs/iodev/.. -I../instrument/stubs -I../../source/bochs/iodev/../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../source/bochs/iodev/scancodes.cc -o scancodes.o
+g++ -std=gnu++11 -c  -I.. -I../../source/bochs/iodev/.. -I../instrument/stubs -I../../source/bochs/iodev/../instrument/stubs  -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES    ../../source/bochs/iodev/serial_raw.cc -o serial_raw.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/mult8.cc -o mult8.o
+g++ -std=gnu++11 -c -I. -I../source/bochs/. -Iinstrument/stubs -I../source/bochs/instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES      -DBX_SHARE_PATH='"/usr/local/share/bochs"' ../source/bochs/plugin.cc -o plugin.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/load.cc -o load.o
+rm -f  libiodev.a
+ar rv libiodev.a devices.o virt_timer.o slowdown_timer.o  pic.o pit.o fw_cfg.o serial.o parallel.o floppy.o keyboard.o biosdev.o cmos.o harddrv.o dma.o unmapped.o extfpuirq.o speaker.o ioapic.o pci.o pci2isa.o pci_ide.o acpi.o hpet.o  acpi_tables.o pit82c54.o scancodes.o serial_raw.o
+ar: creating libiodev.a
+a - devices.o
+a - virt_timer.o
+a - slowdown_timer.o
+a - pic.o
+a - pit.o
+a - fw_cfg.o
+a - serial.o
+a - parallel.o
+a - floppy.o
+a - keyboard.o
+a - biosdev.o
+a - cmos.o
+a - harddrv.o
+a - dma.o
+a - unmapped.o
+a - extfpuirq.o
+a - speaker.o
+a - ioapic.o
+a - pci.o
+a - pci2isa.o
+a - pci_ide.o
+a - acpi.o
+a - hpet.o
+a - acpi_tables.o
+a - pit82c54.o
+a - scancodes.o
+a - serial_raw.o
+ranlib libiodev.a
+make[1]: Leaving directory '/home/dexoron/projects/pros/x16-LLVM/research/bochs/build/iodev'
+echo done
+done
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/data_xfer8.cc -o data_xfer8.o
+g++ -std=gnu++11 -c -I. -I../source/bochs/. -Iinstrument/stubs -I../source/bochs/instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES      -DBX_SHARE_PATH='"/usr/local/share/bochs"' ../source/bochs/crc.cc -o crc.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/vm8086.cc -o vm8086.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/logical8.cc -o logical8.o
+g++ -std=gnu++11 -c -I. -I../source/bochs/. -Iinstrument/stubs -I../source/bochs/instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES      -DBX_SHARE_PATH='"/usr/local/share/bochs"' ../source/bochs/bxthread.cc -o bxthread.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/logical32.cc -o logical32.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/arith16.cc -o arith16.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/segment_ctrl.cc -o segment_ctrl.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/data_xfer16.cc -o data_xfer16.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/data_xfer32.cc -o data_xfer32.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/exception.cc -o exception.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/cpuid.cc -o cpuid.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/proc_ctrl.cc -o proc_ctrl.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/mwait.cc -o mwait.o
+cd cpu/fpu && \
+make  libfpu.a
+make[1]: Entering directory '/home/dexoron/projects/pros/x16-LLVM/research/bochs/build/cpu/fpu'
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/fpu/.. -I../../../source/bochs/cpu/fpu/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/fpu/../../instrument/stubs -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/fpu/ferr.cc -o ferr.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/fpu/.. -I../../../source/bochs/cpu/fpu/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/fpu/../../instrument/stubs -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/fpu/fpu.cc -o fpu.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/fpu/.. -I../../../source/bochs/cpu/fpu/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/fpu/../../instrument/stubs -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/fpu/fpu_arith.cc -o fpu_arith.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/crregs.cc -o crregs.o
+cd cpu/softfloat3e && \
+make  CXX="g++ -std=gnu++11" libsoftfloat.a
+make[1]: Entering directory '/home/dexoron/projects/pros/x16-LLVM/research/bochs/build/cpu/softfloat3e'
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_eq128.o ../../../source/bochs/cpu/softfloat3e/s_eq128.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_le128.o ../../../source/bochs/cpu/softfloat3e/s_le128.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_lt128.o ../../../source/bochs/cpu/softfloat3e/s_lt128.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_shortShiftLeft128.o ../../../source/bochs/cpu/softfloat3e/s_shortShiftLeft128.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_shortShiftRight128.o ../../../source/bochs/cpu/softfloat3e/s_shortShiftRight128.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_shortShiftRightJam64.o ../../../source/bochs/cpu/softfloat3e/s_shortShiftRightJam64.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_shortShiftRightJam64Extra.o ../../../source/bochs/cpu/softfloat3e/s_shortShiftRightJam64Extra.cc
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/cet.cc -o cet.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_shortShiftRightJam128.o ../../../source/bochs/cpu/softfloat3e/s_shortShiftRightJam128.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_shortShiftRightJam128Extra.o ../../../source/bochs/cpu/softfloat3e/s_shortShiftRightJam128Extra.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_shiftRightJam32.o ../../../source/bochs/cpu/softfloat3e/s_shiftRightJam32.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_shiftRightJam64.o ../../../source/bochs/cpu/softfloat3e/s_shiftRightJam64.cc
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/msr.cc -o msr.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_shiftRightJam64Extra.o ../../../source/bochs/cpu/softfloat3e/s_shiftRightJam64Extra.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_shiftRightJam128.o ../../../source/bochs/cpu/softfloat3e/s_shiftRightJam128.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_shiftRightJam128Extra.o ../../../source/bochs/cpu/softfloat3e/s_shiftRightJam128Extra.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_shiftRightJam256M.o ../../../source/bochs/cpu/softfloat3e/s_shiftRightJam256M.cc
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/smm.cc -o smm.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_countLeadingZeros8.o ../../../source/bochs/cpu/softfloat3e/s_countLeadingZeros8.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_countLeadingZeros16.o ../../../source/bochs/cpu/softfloat3e/s_countLeadingZeros16.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_countLeadingZeros32.o ../../../source/bochs/cpu/softfloat3e/s_countLeadingZeros32.cc
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/fpu/.. -I../../../source/bochs/cpu/fpu/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/fpu/../../instrument/stubs -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/fpu/fpu_compare.cc -o fpu_compare.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_countLeadingZeros64.o ../../../source/bochs/cpu/softfloat3e/s_countLeadingZeros64.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_add128.o ../../../source/bochs/cpu/softfloat3e/s_add128.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_add256M.o ../../../source/bochs/cpu/softfloat3e/s_add256M.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_sub128.o ../../../source/bochs/cpu/softfloat3e/s_sub128.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_sub256M.o ../../../source/bochs/cpu/softfloat3e/s_sub256M.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_mul64ByShifted32To128.o ../../../source/bochs/cpu/softfloat3e/s_mul64ByShifted32To128.cc
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/flag_ctrl_pro.cc -o flag_ctrl_pro.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_mul64To128.o ../../../source/bochs/cpu/softfloat3e/s_mul64To128.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_mul128By32.o ../../../source/bochs/cpu/softfloat3e/s_mul128By32.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_mul128To256M.o ../../../source/bochs/cpu/softfloat3e/s_mul128To256M.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_approxRecip_1Ks.o ../../../source/bochs/cpu/softfloat3e/s_approxRecip_1Ks.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_approxRecipSqrt_1Ks.o ../../../source/bochs/cpu/softfloat3e/s_approxRecipSqrt_1Ks.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_approxRecipSqrt32_1.o ../../../source/bochs/cpu/softfloat3e/s_approxRecipSqrt32_1.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_commonNaNToF16UI.o ../../../source/bochs/cpu/softfloat3e/8086-SSE/s_commonNaNToF16UI.cc
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/fpu/.. -I../../../source/bochs/cpu/fpu/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/fpu/../../instrument/stubs -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/fpu/fpu_const.cc -o fpu_const.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/stack32.cc -o stack32.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_propagateNaNF16UI.o ../../../source/bochs/cpu/softfloat3e/8086-SSE/s_propagateNaNF16UI.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_commonNaNToF32UI.o ../../../source/bochs/cpu/softfloat3e/8086-SSE/s_commonNaNToF32UI.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_propagateNaNF32UI.o ../../../source/bochs/cpu/softfloat3e/8086-SSE/s_propagateNaNF32UI.cc
+g++ -std=gnu++11 -c -I. -I../source/bochs/. -Iinstrument/stubs -I../source/bochs/instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../source/bochs/misc/bximage.cc -o misc/bximage.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_commonNaNToF64UI.o ../../../source/bochs/cpu/softfloat3e/8086-SSE/s_commonNaNToF64UI.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_propagateNaNF64UI.o ../../../source/bochs/cpu/softfloat3e/8086-SSE/s_propagateNaNF64UI.cc
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/fpu/.. -I../../../source/bochs/cpu/fpu/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/fpu/../../instrument/stubs -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/fpu/fpu_cmov.cc -o fpu_cmov.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_commonNaNToExtF80UI.o ../../../source/bochs/cpu/softfloat3e/8086-SSE/s_commonNaNToExtF80UI.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_propagateNaNExtF80UI.o ../../../source/bochs/cpu/softfloat3e/8086-SSE/s_propagateNaNExtF80UI.cc
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/debugstuff.cc -o debugstuff.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_commonNaNToF128UI.o ../../../source/bochs/cpu/softfloat3e/8086-SSE/s_commonNaNToF128UI.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_propagateNaNF128UI.o ../../../source/bochs/cpu/softfloat3e/8086-SSE/s_propagateNaNF128UI.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_roundToUI8.o ../../../source/bochs/cpu/softfloat3e/s_roundToUI8.cc
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/fpu/.. -I../../../source/bochs/cpu/fpu/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/fpu/../../instrument/stubs -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/fpu/fpu_load_store.cc -o fpu_load_store.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_roundToUI16.o ../../../source/bochs/cpu/softfloat3e/s_roundToUI16.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_roundToUI32.o ../../../source/bochs/cpu/softfloat3e/s_roundToUI32.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_roundToUI64.o ../../../source/bochs/cpu/softfloat3e/s_roundToUI64.cc
+g++ -std=gnu++11 -c -I. -I../source/bochs/. -Iinstrument/stubs -I../source/bochs/instrument/stubs -DBXIMAGE -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../source/bochs/iodev/hdimage/hdimage.cc -o misc/hdimage.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_roundToI8.o ../../../source/bochs/cpu/softfloat3e/s_roundToI8.cc
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/flag_ctrl.cc -o flag_ctrl.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_roundToI16.o ../../../source/bochs/cpu/softfloat3e/s_roundToI16.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_roundToI32.o ../../../source/bochs/cpu/softfloat3e/s_roundToI32.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_roundToI64.o ../../../source/bochs/cpu/softfloat3e/s_roundToI64.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_normSubnormalF16Sig.o ../../../source/bochs/cpu/softfloat3e/s_normSubnormalF16Sig.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_roundPackToF16.o ../../../source/bochs/cpu/softfloat3e/s_roundPackToF16.cc
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/mult32.cc -o mult32.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_normRoundPackToF16.o ../../../source/bochs/cpu/softfloat3e/s_normRoundPackToF16.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_addMagsF16.o ../../../source/bochs/cpu/softfloat3e/s_addMagsF16.cc
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/arith32.cc -o arith32.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_subMagsF16.o ../../../source/bochs/cpu/softfloat3e/s_subMagsF16.cc
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/fpu/.. -I../../../source/bochs/cpu/fpu/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/fpu/../../instrument/stubs -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/fpu/fpu_misc.cc -o fpu_misc.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_normSubnormalF32Sig.o ../../../source/bochs/cpu/softfloat3e/s_normSubnormalF32Sig.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_roundPackToF32.o ../../../source/bochs/cpu/softfloat3e/s_roundPackToF32.cc
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/fpu/.. -I../../../source/bochs/cpu/fpu/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/fpu/../../instrument/stubs -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/fpu/fpu_trans.cc -o fpu_trans.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_normRoundPackToF32.o ../../../source/bochs/cpu/softfloat3e/s_normRoundPackToF32.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_addMagsF32.o ../../../source/bochs/cpu/softfloat3e/s_addMagsF32.cc
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/fpu/.. -I../../../source/bochs/cpu/fpu/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/fpu/../../instrument/stubs -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/fpu/fprem.cc -o fprem.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_subMagsF32.o ../../../source/bochs/cpu/softfloat3e/s_subMagsF32.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_normSubnormalF64Sig.o ../../../source/bochs/cpu/softfloat3e/s_normSubnormalF64Sig.cc
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/jmp_far.cc -o jmp_far.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_roundPackToF64.o ../../../source/bochs/cpu/softfloat3e/s_roundPackToF64.cc
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/fpu/.. -I../../../source/bochs/cpu/fpu/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/fpu/../../instrument/stubs -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/fpu/fsincos.cc -o fsincos.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_normRoundPackToF64.o ../../../source/bochs/cpu/softfloat3e/s_normRoundPackToF64.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_addMagsF64.o ../../../source/bochs/cpu/softfloat3e/s_addMagsF64.cc
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/fpu/.. -I../../../source/bochs/cpu/fpu/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/fpu/../../instrument/stubs -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/fpu/f2xm1.cc -o f2xm1.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/call_far.cc -o call_far.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_subMagsF64.o ../../../source/bochs/cpu/softfloat3e/s_subMagsF64.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_packToExtF80.o ../../../source/bochs/cpu/softfloat3e/s_packToExtF80.cc
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/fpu/.. -I../../../source/bochs/cpu/fpu/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/fpu/../../instrument/stubs -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/fpu/fyl2x.cc -o fyl2x.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/ret_far.cc -o ret_far.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_normSubnormalExtF80Sig.o ../../../source/bochs/cpu/softfloat3e/s_normSubnormalExtF80Sig.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_roundPackToExtF80.o ../../../source/bochs/cpu/softfloat3e/s_roundPackToExtF80.cc
+g++ -std=gnu++11 -c -I. -I../source/bochs/. -Iinstrument/stubs -I../source/bochs/instrument/stubs -DBXIMAGE -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../source/bochs/iodev/hdimage/vmware3.cc -o misc/vmware3.o
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/fpu/.. -I../../../source/bochs/cpu/fpu/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/fpu/../../instrument/stubs -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/fpu/fpatan.cc -o fpatan.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/iret.cc -o iret.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_normRoundPackToExtF80.o ../../../source/bochs/cpu/softfloat3e/s_normRoundPackToExtF80.cc
+g++ -std=gnu++11 -c -I.. -I../.. -I../../../source/bochs/cpu/fpu/.. -I../../../source/bochs/cpu/fpu/../.. -I../../instrument/stubs -I../../../source/bochs/cpu/fpu/../../instrument/stubs -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../../source/bochs/cpu/fpu/poly.cc -o poly.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_addMagsExtF80.o ../../../source/bochs/cpu/softfloat3e/s_addMagsExtF80.cc
+rm -f  libfpu.a
+ar rv libfpu.a ferr.o fpu.o fpu_arith.o fpu_compare.o fpu_const.o fpu_cmov.o fpu_load_store.o fpu_misc.o fpu_trans.o fprem.o fsincos.o f2xm1.o fyl2x.o fpatan.o poly.o
+ar: creating libfpu.a
+a - ferr.o
+a - fpu.o
+a - fpu_arith.o
+a - fpu_compare.o
+a - fpu_const.o
+a - fpu_cmov.o
+a - fpu_load_store.o
+a - fpu_misc.o
+a - fpu_trans.o
+a - fprem.o
+a - fsincos.o
+a - f2xm1.o
+a - fyl2x.o
+a - fpatan.o
+a - poly.o
+ranlib libfpu.a
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_subMagsExtF80.o ../../../source/bochs/cpu/softfloat3e/s_subMagsExtF80.cc
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/ctrl_xfer_pro.cc -o ctrl_xfer_pro.o
+make[1]: Leaving directory '/home/dexoron/projects/pros/x16-LLVM/research/bochs/build/cpu/fpu'
+echo done
+done
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/segment_ctrl_pro.cc -o segment_ctrl_pro.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/io.cc -o io.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_normSubnormalF128Sig.o ../../../source/bochs/cpu/softfloat3e/s_normSubnormalF128Sig.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_roundPackToF128.o ../../../source/bochs/cpu/softfloat3e/s_roundPackToF128.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_normRoundPackToF128.o ../../../source/bochs/cpu/softfloat3e/s_normRoundPackToF128.cc
+g++ -std=gnu++11 -c -I. -I../source/bochs/. -Iinstrument/stubs -I../source/bochs/instrument/stubs -DBXIMAGE -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../source/bochs/iodev/hdimage/vmware4.cc -o misc/vmware4.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_addMagsF128.o ../../../source/bochs/cpu/softfloat3e/s_addMagsF128.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o s_subMagsF128.o ../../../source/bochs/cpu/softfloat3e/s_subMagsF128.cc
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/crc32.cc -o crc32.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o isNaN.o ../../../source/bochs/cpu/softfloat3e/isNaN.cc
+g++ -std=gnu++11 -c -I. -I../source/bochs/. -Iinstrument/stubs -I../source/bochs/instrument/stubs -DBXIMAGE -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../source/bochs/iodev/hdimage/vpc.cc -o misc/vpc.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o isSignalingNaN.o ../../../source/bochs/cpu/softfloat3e/isSignalingNaN.cc
+g++ -std=gnu++11 -c -I. -I../source/bochs/. -Iinstrument/stubs -I../source/bochs/instrument/stubs -DBXIMAGE -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../source/bochs/iodev/hdimage/vhdx.cc -o misc/vhdx.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o ui32_to_f16.o ../../../source/bochs/cpu/softfloat3e/ui32_to_f16.cc
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/bit.cc -o bit.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o ui32_to_f32.o ../../../source/bochs/cpu/softfloat3e/ui32_to_f32.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o ui32_to_f64.o ../../../source/bochs/cpu/softfloat3e/ui32_to_f64.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o ui32_to_extF80.o ../../../source/bochs/cpu/softfloat3e/ui32_to_extF80.cc
+g++ -std=gnu++11 -c -I. -I../source/bochs/. -Iinstrument/stubs -I../source/bochs/instrument/stubs -DBXIMAGE -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../source/bochs/iodev/hdimage/crc32c.cc -o misc/crc32c.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o ui32_to_f128.o ../../../source/bochs/cpu/softfloat3e/ui32_to_f128.cc
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/bit16.cc -o bit16.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o ui64_to_f16.o ../../../source/bochs/cpu/softfloat3e/ui64_to_f16.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o ui64_to_f32.o ../../../source/bochs/cpu/softfloat3e/ui64_to_f32.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o ui64_to_f64.o ../../../source/bochs/cpu/softfloat3e/ui64_to_f64.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o ui64_to_extF80.o ../../../source/bochs/cpu/softfloat3e/ui64_to_extF80.cc
+g++ -std=gnu++11 -c -I. -I../source/bochs/. -Iinstrument/stubs -I../source/bochs/instrument/stubs -DBXIMAGE -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../source/bochs/iodev/hdimage/vbox.cc -o misc/vbox.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o ui64_to_f128.o ../../../source/bochs/cpu/softfloat3e/ui64_to_f128.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o i32_to_f16.o ../../../source/bochs/cpu/softfloat3e/i32_to_f16.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o i32_to_f32.o ../../../source/bochs/cpu/softfloat3e/i32_to_f32.cc
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/bit32.cc -o bit32.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o i32_to_f64.o ../../../source/bochs/cpu/softfloat3e/i32_to_f64.cc
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/bmi32.cc -o bmi32.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o i32_to_extF80.o ../../../source/bochs/cpu/softfloat3e/i32_to_extF80.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o i32_to_f128.o ../../../source/bochs/cpu/softfloat3e/i32_to_f128.cc
+/bin/sh ./libtool --mode=link --tag CXX g++ -std=gnu++11 -o bximage -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES     misc/bximage.o misc/hdimage.o misc/vmware3.o misc/vmware4.o misc/vpc.o misc/vhdx.o misc/crc32c.o misc/vbox.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o i64_to_f16.o ../../../source/bochs/cpu/softfloat3e/i64_to_f16.cc
+mkdir .libs
+g++ -std=gnu++11 -o bximage -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES misc/bximage.o misc/hdimage.o misc/vmware3.o misc/vmware4.o misc/vpc.o misc/vhdx.o misc/crc32c.o misc/vbox.o 
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o i64_to_f32.o ../../../source/bochs/cpu/softfloat3e/i64_to_f32.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o i64_to_f64.o ../../../source/bochs/cpu/softfloat3e/i64_to_f64.cc
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/string.cc -o string.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o i64_to_extF80.o ../../../source/bochs/cpu/softfloat3e/i64_to_extF80.cc
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/faststring.cc -o faststring.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o i64_to_f128.o ../../../source/bochs/cpu/softfloat3e/i64_to_f128.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f16_to_ui8.o ../../../source/bochs/cpu/softfloat3e/f16_to_ui8.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f16_to_ui16.o ../../../source/bochs/cpu/softfloat3e/f16_to_ui16.cc
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/paging.cc -o paging.o
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/rdrand.cc -o rdrand.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f16_to_ui32.o ../../../source/bochs/cpu/softfloat3e/f16_to_ui32.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f16_to_ui64.o ../../../source/bochs/cpu/softfloat3e/f16_to_ui64.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f16_to_i8.o ../../../source/bochs/cpu/softfloat3e/f16_to_i8.cc
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/rao.cc -o rao.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f16_to_i16.o ../../../source/bochs/cpu/softfloat3e/f16_to_i16.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f16_to_i32.o ../../../source/bochs/cpu/softfloat3e/f16_to_i32.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f16_to_i64.o ../../../source/bochs/cpu/softfloat3e/f16_to_i64.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f16_to_ui8_r_minMag.o ../../../source/bochs/cpu/softfloat3e/f16_to_ui8_r_minMag.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f16_to_ui16_r_minMag.o ../../../source/bochs/cpu/softfloat3e/f16_to_ui16_r_minMag.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f16_to_ui32_r_minMag.o ../../../source/bochs/cpu/softfloat3e/f16_to_ui32_r_minMag.cc
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/wide_int.cc -o wide_int.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f16_to_ui64_r_minMag.o ../../../source/bochs/cpu/softfloat3e/f16_to_ui64_r_minMag.cc
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/idiom.cc -o idiom.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f16_to_i8_r_minMag.o ../../../source/bochs/cpu/softfloat3e/f16_to_i8_r_minMag.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f16_to_i16_r_minMag.o ../../../source/bochs/cpu/softfloat3e/f16_to_i16_r_minMag.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f16_to_i32_r_minMag.o ../../../source/bochs/cpu/softfloat3e/f16_to_i32_r_minMag.cc
+g++ -std=gnu++11 -c -I.. -I../../source/bochs/cpu/.. -I../instrument/stubs -I../../source/bochs/cpu/../instrument/stubs -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES   ../../source/bochs/cpu/decoder/disasm.cc -o decoder/disasm.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f16_to_i64_r_minMag.o ../../../source/bochs/cpu/softfloat3e/f16_to_i64_r_minMag.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f16_to_f32.o ../../../source/bochs/cpu/softfloat3e/f16_to_f32.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f16_to_f64.o ../../../source/bochs/cpu/softfloat3e/f16_to_f64.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f16_to_extF80.o ../../../source/bochs/cpu/softfloat3e/f16_to_extF80.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f16_getExp.o ../../../source/bochs/cpu/softfloat3e/f16_getExp.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f16_getMant.o ../../../source/bochs/cpu/softfloat3e/f16_getMant.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f16_roundToInt.o ../../../source/bochs/cpu/softfloat3e/f16_roundToInt.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f16_class.o ../../../source/bochs/cpu/softfloat3e/f16_class.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f16_compare.o ../../../source/bochs/cpu/softfloat3e/f16_compare.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f16_max.o ../../../source/bochs/cpu/softfloat3e/f16_max.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f16_min.o ../../../source/bochs/cpu/softfloat3e/f16_min.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f16_minmax.o ../../../source/bochs/cpu/softfloat3e/f16_minmax.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f16_range.o ../../../source/bochs/cpu/softfloat3e/f16_range.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f16_addsub.o ../../../source/bochs/cpu/softfloat3e/f16_addsub.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f16_mul.o ../../../source/bochs/cpu/softfloat3e/f16_mul.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f16_mulAdd.o ../../../source/bochs/cpu/softfloat3e/f16_mulAdd.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f16_div.o ../../../source/bochs/cpu/softfloat3e/f16_div.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f16_sqrt.o ../../../source/bochs/cpu/softfloat3e/f16_sqrt.cc
+rm -f  libcpu.a
+ar rv libcpu.a init.o cpu.o event.o icache.o decoder/fetchdecode32.o decoder/fetchdecode_opmap_0f38.o decoder/fetchdecode_opmap_0f3a.o decoder/fetchdecode_opmap_avx.o decoder/fetchdecode_opmap_xop.o decoder/fetchdecode_opmap_evex.o access.o access2.o shift16.o logical16.o ctrl_xfer32.o ctrl_xfer16.o mmx.o 3dnow.o 3dnow_rcp.o fpu_emu.o sse.o sse_move.o sse_pfp.o sse_rcp.o sse_string.o xsave.o aes.o gf2.o sha.o sha512.o sm3.o sm4.o svm.o vmx.o vmcs.o vmexit.o vmfunc.o soft_int.o apic.o bcd.o mult16.o tasking.o shift32.o shift8.o arith8.o stack.o stack16.o protect_ctrl.o mult8.o load.o data_xfer8.o vm8086.o logical8.o logical32.o arith16.o segment_ctrl.o data_xfer16.o data_xfer32.o exception.o cpuid.o proc_ctrl.o mwait.o crregs.o cet.o msr.o smm.o flag_ctrl_pro.o stack32.o debugstuff.o flag_ctrl.o mult32.o arith32.o jmp_far.o call_far.o ret_far.o iret.o ctrl_xfer_pro.o segment_ctrl_pro.o io.o crc32.o bit.o bit16.o bit32.o bmi32.o string.o faststring.o paging.o rdrand.o rao.o wide_int.o idiom.o decoder/disasm.o 
+ar: creating libcpu.a
+a - init.o
+a - cpu.o
+a - event.o
+a - icache.o
+a - decoder/fetchdecode32.o
+a - decoder/fetchdecode_opmap_0f38.o
+a - decoder/fetchdecode_opmap_0f3a.o
+a - decoder/fetchdecode_opmap_avx.o
+a - decoder/fetchdecode_opmap_xop.o
+a - decoder/fetchdecode_opmap_evex.o
+a - access.o
+a - access2.o
+a - shift16.o
+a - logical16.o
+a - ctrl_xfer32.o
+a - ctrl_xfer16.o
+a - mmx.o
+a - 3dnow.o
+a - 3dnow_rcp.o
+a - fpu_emu.o
+a - sse.o
+a - sse_move.o
+a - sse_pfp.o
+a - sse_rcp.o
+a - sse_string.o
+a - xsave.o
+a - aes.o
+a - gf2.o
+a - sha.o
+a - sha512.o
+a - sm3.o
+a - sm4.o
+a - svm.o
+a - vmx.o
+a - vmcs.o
+a - vmexit.o
+a - vmfunc.o
+a - soft_int.o
+a - apic.o
+a - bcd.o
+a - mult16.o
+a - tasking.o
+a - shift32.o
+a - shift8.o
+a - arith8.o
+a - stack.o
+a - stack16.o
+a - protect_ctrl.o
+a - mult8.o
+a - load.o
+a - data_xfer8.o
+a - vm8086.o
+a - logical8.o
+a - logical32.o
+a - arith16.o
+a - segment_ctrl.o
+a - data_xfer16.o
+a - data_xfer32.o
+a - exception.o
+a - cpuid.o
+a - proc_ctrl.o
+a - mwait.o
+a - crregs.o
+a - cet.o
+a - msr.o
+a - smm.o
+a - flag_ctrl_pro.o
+a - stack32.o
+a - debugstuff.o
+a - flag_ctrl.o
+a - mult32.o
+a - arith32.o
+a - jmp_far.o
+a - call_far.o
+a - ret_far.o
+a - iret.o
+a - ctrl_xfer_pro.o
+a - segment_ctrl_pro.o
+a - io.o
+a - crc32.o
+a - bit.o
+a - bit16.o
+a - bit32.o
+a - bmi32.o
+a - string.o
+a - faststring.o
+a - paging.o
+a - rdrand.o
+a - rao.o
+a - wide_int.o
+a - idiom.o
+a - decoder/disasm.o
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f32_to_ui8.o ../../../source/bochs/cpu/softfloat3e/f32_to_ui8.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f32_to_ui32.o ../../../source/bochs/cpu/softfloat3e/f32_to_ui32.cc
+ranlib libcpu.a
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f32_to_ui64.o ../../../source/bochs/cpu/softfloat3e/f32_to_ui64.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f32_to_i8.o ../../../source/bochs/cpu/softfloat3e/f32_to_i8.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f32_to_i32.o ../../../source/bochs/cpu/softfloat3e/f32_to_i32.cc
+make[1]: Leaving directory '/home/dexoron/projects/pros/x16-LLVM/research/bochs/build/cpu'
+echo done
+done
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f32_to_i64.o ../../../source/bochs/cpu/softfloat3e/f32_to_i64.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f32_to_ui8_r_minMag.o ../../../source/bochs/cpu/softfloat3e/f32_to_ui8_r_minMag.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f32_to_ui32_r_minMag.o ../../../source/bochs/cpu/softfloat3e/f32_to_ui32_r_minMag.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f32_to_ui64_r_minMag.o ../../../source/bochs/cpu/softfloat3e/f32_to_ui64_r_minMag.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f32_to_i8_r_minMag.o ../../../source/bochs/cpu/softfloat3e/f32_to_i8_r_minMag.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f32_to_i32_r_minMag.o ../../../source/bochs/cpu/softfloat3e/f32_to_i32_r_minMag.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f32_to_i64_r_minMag.o ../../../source/bochs/cpu/softfloat3e/f32_to_i64_r_minMag.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f32_to_f16.o ../../../source/bochs/cpu/softfloat3e/f32_to_f16.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f32_to_f64.o ../../../source/bochs/cpu/softfloat3e/f32_to_f64.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f32_to_extF80.o ../../../source/bochs/cpu/softfloat3e/f32_to_extF80.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f32_to_f128.o ../../../source/bochs/cpu/softfloat3e/f32_to_f128.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f32_getExp.o ../../../source/bochs/cpu/softfloat3e/f32_getExp.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f32_getMant.o ../../../source/bochs/cpu/softfloat3e/f32_getMant.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f32_roundToInt.o ../../../source/bochs/cpu/softfloat3e/f32_roundToInt.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f32_class.o ../../../source/bochs/cpu/softfloat3e/f32_class.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f32_compare.o ../../../source/bochs/cpu/softfloat3e/f32_compare.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f32_max.o ../../../source/bochs/cpu/softfloat3e/f32_max.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f32_min.o ../../../source/bochs/cpu/softfloat3e/f32_min.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f32_minmax.o ../../../source/bochs/cpu/softfloat3e/f32_minmax.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f32_range.o ../../../source/bochs/cpu/softfloat3e/f32_range.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f32_scalef.o ../../../source/bochs/cpu/softfloat3e/f32_scalef.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f32_frc.o ../../../source/bochs/cpu/softfloat3e/f32_frc.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f32_addsub.o ../../../source/bochs/cpu/softfloat3e/f32_addsub.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f32_mul.o ../../../source/bochs/cpu/softfloat3e/f32_mul.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f32_mulAdd.o ../../../source/bochs/cpu/softfloat3e/f32_mulAdd.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f32_div.o ../../../source/bochs/cpu/softfloat3e/f32_div.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f32_sqrt.o ../../../source/bochs/cpu/softfloat3e/f32_sqrt.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f64_to_ui32.o ../../../source/bochs/cpu/softfloat3e/f64_to_ui32.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f64_to_ui64.o ../../../source/bochs/cpu/softfloat3e/f64_to_ui64.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f64_to_i32.o ../../../source/bochs/cpu/softfloat3e/f64_to_i32.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f64_to_i64.o ../../../source/bochs/cpu/softfloat3e/f64_to_i64.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f64_to_ui32_r_minMag.o ../../../source/bochs/cpu/softfloat3e/f64_to_ui32_r_minMag.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f64_to_ui64_r_minMag.o ../../../source/bochs/cpu/softfloat3e/f64_to_ui64_r_minMag.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f64_to_i32_r_minMag.o ../../../source/bochs/cpu/softfloat3e/f64_to_i32_r_minMag.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f64_to_i64_r_minMag.o ../../../source/bochs/cpu/softfloat3e/f64_to_i64_r_minMag.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f64_to_f16.o ../../../source/bochs/cpu/softfloat3e/f64_to_f16.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f64_to_f32.o ../../../source/bochs/cpu/softfloat3e/f64_to_f32.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f64_to_extF80.o ../../../source/bochs/cpu/softfloat3e/f64_to_extF80.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f64_to_f128.o ../../../source/bochs/cpu/softfloat3e/f64_to_f128.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f64_getExp.o ../../../source/bochs/cpu/softfloat3e/f64_getExp.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f64_getMant.o ../../../source/bochs/cpu/softfloat3e/f64_getMant.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f64_roundToInt.o ../../../source/bochs/cpu/softfloat3e/f64_roundToInt.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f64_class.o ../../../source/bochs/cpu/softfloat3e/f64_class.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f64_compare.o ../../../source/bochs/cpu/softfloat3e/f64_compare.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f64_max.o ../../../source/bochs/cpu/softfloat3e/f64_max.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f64_min.o ../../../source/bochs/cpu/softfloat3e/f64_min.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f64_minmax.o ../../../source/bochs/cpu/softfloat3e/f64_minmax.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f64_range.o ../../../source/bochs/cpu/softfloat3e/f64_range.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f64_scalef.o ../../../source/bochs/cpu/softfloat3e/f64_scalef.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f64_frc.o ../../../source/bochs/cpu/softfloat3e/f64_frc.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f64_addsub.o ../../../source/bochs/cpu/softfloat3e/f64_addsub.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f64_mul.o ../../../source/bochs/cpu/softfloat3e/f64_mul.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f64_mulAdd.o ../../../source/bochs/cpu/softfloat3e/f64_mulAdd.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f64_div.o ../../../source/bochs/cpu/softfloat3e/f64_div.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f64_sqrt.o ../../../source/bochs/cpu/softfloat3e/f64_sqrt.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o extF80_to_ui32.o ../../../source/bochs/cpu/softfloat3e/extF80_to_ui32.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o extF80_to_ui64.o ../../../source/bochs/cpu/softfloat3e/extF80_to_ui64.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o extF80_to_i32.o ../../../source/bochs/cpu/softfloat3e/extF80_to_i32.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o extF80_to_i64.o ../../../source/bochs/cpu/softfloat3e/extF80_to_i64.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o extF80_to_ui32_r_minMag.o ../../../source/bochs/cpu/softfloat3e/extF80_to_ui32_r_minMag.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o extF80_to_ui64_r_minMag.o ../../../source/bochs/cpu/softfloat3e/extF80_to_ui64_r_minMag.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o extF80_to_i32_r_minMag.o ../../../source/bochs/cpu/softfloat3e/extF80_to_i32_r_minMag.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o extF80_to_i64_r_minMag.o ../../../source/bochs/cpu/softfloat3e/extF80_to_i64_r_minMag.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o extF80_to_f16.o ../../../source/bochs/cpu/softfloat3e/extF80_to_f16.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o extF80_to_f32.o ../../../source/bochs/cpu/softfloat3e/extF80_to_f32.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o extF80_to_f64.o ../../../source/bochs/cpu/softfloat3e/extF80_to_f64.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o extF80_to_f128.o ../../../source/bochs/cpu/softfloat3e/extF80_to_f128.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o extF80_roundToInt.o ../../../source/bochs/cpu/softfloat3e/extF80_roundToInt.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o extF80_class.o ../../../source/bochs/cpu/softfloat3e/extF80_class.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o extF80_compare.o ../../../source/bochs/cpu/softfloat3e/extF80_compare.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o extF80_extract.o ../../../source/bochs/cpu/softfloat3e/extF80_extract.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o extF80_scale.o ../../../source/bochs/cpu/softfloat3e/extF80_scale.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o extF80_addsub.o ../../../source/bochs/cpu/softfloat3e/extF80_addsub.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o extF80_mul.o ../../../source/bochs/cpu/softfloat3e/extF80_mul.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o extF80_div.o ../../../source/bochs/cpu/softfloat3e/extF80_div.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o extF80_rem.o ../../../source/bochs/cpu/softfloat3e/extF80_rem.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o extF80_sqrt.o ../../../source/bochs/cpu/softfloat3e/extF80_sqrt.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f128_to_ui32.o ../../../source/bochs/cpu/softfloat3e/f128_to_ui32.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f128_to_ui64.o ../../../source/bochs/cpu/softfloat3e/f128_to_ui64.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f128_to_i32.o ../../../source/bochs/cpu/softfloat3e/f128_to_i32.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f128_to_i64.o ../../../source/bochs/cpu/softfloat3e/f128_to_i64.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f128_to_ui32_r_minMag.o ../../../source/bochs/cpu/softfloat3e/f128_to_ui32_r_minMag.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f128_to_ui64_r_minMag.o ../../../source/bochs/cpu/softfloat3e/f128_to_ui64_r_minMag.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f128_to_i32_r_minMag.o ../../../source/bochs/cpu/softfloat3e/f128_to_i32_r_minMag.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f128_to_i64_r_minMag.o ../../../source/bochs/cpu/softfloat3e/f128_to_i64_r_minMag.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f128_to_f32.o ../../../source/bochs/cpu/softfloat3e/f128_to_f32.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f128_to_extF80.o ../../../source/bochs/cpu/softfloat3e/f128_to_extF80.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f128_to_f64.o ../../../source/bochs/cpu/softfloat3e/f128_to_f64.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f128_roundToInt.o ../../../source/bochs/cpu/softfloat3e/f128_roundToInt.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f128_addsub.o ../../../source/bochs/cpu/softfloat3e/f128_addsub.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f128_mul.o ../../../source/bochs/cpu/softfloat3e/f128_mul.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f128_mulAdd.o ../../../source/bochs/cpu/softfloat3e/f128_mulAdd.cc
+g++ -std=gnu++11 -c -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DSOFTFLOAT_FAST_INT64 -DINLINE_LEVEL=5 -DSOFTFLOAT_FAST_DIV32TO16 -DSOFTFLOAT_FAST_DIV64TO32 -I. -I../.. -I../../../source/bochs/cpu/softfloat3e/include -o f128_div.o ../../../source/bochs/cpu/softfloat3e/f128_div.cc
+rm -f  libsoftfloat.a
+ar rv libsoftfloat.a s_eq128.o s_le128.o s_lt128.o s_shortShiftLeft128.o s_shortShiftRight128.o s_shortShiftRightJam64.o s_shortShiftRightJam64Extra.o s_shortShiftRightJam128.o s_shortShiftRightJam128Extra.o s_shiftRightJam32.o s_shiftRightJam64.o s_shiftRightJam64Extra.o s_shiftRightJam128.o s_shiftRightJam128Extra.o s_shiftRightJam256M.o s_countLeadingZeros8.o s_countLeadingZeros16.o s_countLeadingZeros32.o s_countLeadingZeros64.o s_add128.o s_add256M.o s_sub128.o s_sub256M.o s_mul64ByShifted32To128.o s_mul64To128.o s_mul128By32.o s_mul128To256M.o s_approxRecip_1Ks.o s_approxRecipSqrt_1Ks.o s_approxRecipSqrt32_1.o  s_commonNaNToF16UI.o s_propagateNaNF16UI.o s_commonNaNToF32UI.o s_propagateNaNF32UI.o s_commonNaNToF64UI.o s_propagateNaNF64UI.o s_commonNaNToExtF80UI.o s_propagateNaNExtF80UI.o s_commonNaNToF128UI.o s_propagateNaNF128UI.o  s_roundToUI8.o s_roundToUI16.o s_roundToUI32.o s_roundToUI64.o s_roundToI8.o s_roundToI16.o s_roundToI32.o s_roundToI64.o s_normSubnormalF16Sig.o s_roundPackToF16.o s_normRoundPackToF16.o s_addMagsF16.o s_subMagsF16.o s_normSubnormalF32Sig.o s_roundPackToF32.o s_normRoundPackToF32.o s_addMagsF32.o s_subMagsF32.o s_normSubnormalF64Sig.o s_roundPackToF64.o s_normRoundPackToF64.o s_addMagsF64.o s_subMagsF64.o s_packToExtF80.o s_normSubnormalExtF80Sig.o s_roundPackToExtF80.o s_normRoundPackToExtF80.o s_addMagsExtF80.o s_subMagsExtF80.o s_normSubnormalF128Sig.o s_roundPackToF128.o s_normRoundPackToF128.o s_addMagsF128.o s_subMagsF128.o isNaN.o isSignalingNaN.o ui32_to_f16.o ui32_to_f32.o ui32_to_f64.o ui32_to_extF80.o ui32_to_f128.o ui64_to_f16.o ui64_to_f32.o ui64_to_f64.o ui64_to_extF80.o ui64_to_f128.o i32_to_f16.o i32_to_f32.o i32_to_f64.o i32_to_extF80.o i32_to_f128.o i64_to_f16.o i64_to_f32.o i64_to_f64.o i64_to_extF80.o i64_to_f128.o f16_to_ui8.o f16_to_ui16.o f16_to_ui32.o f16_to_ui64.o f16_to_i8.o f16_to_i16.o f16_to_i32.o f16_to_i64.o f16_to_ui8_r_minMag.o f16_to_ui16_r_minMag.o f16_to_ui32_r_minMag.o f16_to_ui64_r_minMag.o f16_to_i8_r_minMag.o f16_to_i16_r_minMag.o f16_to_i32_r_minMag.o f16_to_i64_r_minMag.o f16_to_f32.o f16_to_f64.o f16_to_extF80.o f16_getExp.o f16_getMant.o f16_roundToInt.o f16_class.o f16_compare.o f16_max.o f16_min.o f16_minmax.o f16_range.o f16_addsub.o f16_mul.o f16_mulAdd.o f16_div.o f16_sqrt.o f32_to_ui8.o f32_to_ui32.o f32_to_ui64.o f32_to_i8.o f32_to_i32.o f32_to_i64.o f32_to_ui8_r_minMag.o f32_to_ui32_r_minMag.o f32_to_ui64_r_minMag.o f32_to_i8_r_minMag.o f32_to_i32_r_minMag.o f32_to_i64_r_minMag.o f32_to_f16.o f32_to_f64.o f32_to_extF80.o f32_to_f128.o f32_getExp.o f32_getMant.o f32_roundToInt.o f32_class.o f32_compare.o f32_max.o f32_min.o f32_minmax.o f32_range.o f32_scalef.o f32_frc.o f32_addsub.o f32_mul.o f32_mulAdd.o f32_div.o f32_sqrt.o f64_to_ui32.o f64_to_ui64.o f64_to_i32.o f64_to_i64.o f64_to_ui32_r_minMag.o f64_to_ui64_r_minMag.o f64_to_i32_r_minMag.o f64_to_i64_r_minMag.o f64_to_f16.o f64_to_f32.o f64_to_extF80.o f64_to_f128.o f64_getExp.o f64_getMant.o f64_roundToInt.o f64_class.o f64_compare.o f64_max.o f64_min.o f64_minmax.o f64_range.o f64_scalef.o f64_frc.o f64_addsub.o f64_mul.o f64_mulAdd.o f64_div.o f64_sqrt.o extF80_to_ui32.o extF80_to_ui64.o extF80_to_i32.o extF80_to_i64.o extF80_to_ui32_r_minMag.o extF80_to_ui64_r_minMag.o extF80_to_i32_r_minMag.o extF80_to_i64_r_minMag.o extF80_to_f16.o extF80_to_f32.o extF80_to_f64.o extF80_to_f128.o extF80_roundToInt.o extF80_class.o extF80_compare.o extF80_extract.o extF80_scale.o extF80_addsub.o extF80_mul.o extF80_div.o extF80_rem.o extF80_sqrt.o f128_to_ui32.o f128_to_ui64.o f128_to_i32.o f128_to_i64.o f128_to_ui32_r_minMag.o f128_to_ui64_r_minMag.o f128_to_i32_r_minMag.o f128_to_i64_r_minMag.o f128_to_f32.o f128_to_extF80.o f128_to_f64.o f128_roundToInt.o f128_addsub.o f128_mul.o f128_mulAdd.o f128_div.o
+ar: creating libsoftfloat.a
+a - s_eq128.o
+a - s_le128.o
+a - s_lt128.o
+a - s_shortShiftLeft128.o
+a - s_shortShiftRight128.o
+a - s_shortShiftRightJam64.o
+a - s_shortShiftRightJam64Extra.o
+a - s_shortShiftRightJam128.o
+a - s_shortShiftRightJam128Extra.o
+a - s_shiftRightJam32.o
+a - s_shiftRightJam64.o
+a - s_shiftRightJam64Extra.o
+a - s_shiftRightJam128.o
+a - s_shiftRightJam128Extra.o
+a - s_shiftRightJam256M.o
+a - s_countLeadingZeros8.o
+a - s_countLeadingZeros16.o
+a - s_countLeadingZeros32.o
+a - s_countLeadingZeros64.o
+a - s_add128.o
+a - s_add256M.o
+a - s_sub128.o
+a - s_sub256M.o
+a - s_mul64ByShifted32To128.o
+a - s_mul64To128.o
+a - s_mul128By32.o
+a - s_mul128To256M.o
+a - s_approxRecip_1Ks.o
+a - s_approxRecipSqrt_1Ks.o
+a - s_approxRecipSqrt32_1.o
+a - s_commonNaNToF16UI.o
+a - s_propagateNaNF16UI.o
+a - s_commonNaNToF32UI.o
+a - s_propagateNaNF32UI.o
+a - s_commonNaNToF64UI.o
+a - s_propagateNaNF64UI.o
+a - s_commonNaNToExtF80UI.o
+a - s_propagateNaNExtF80UI.o
+a - s_commonNaNToF128UI.o
+a - s_propagateNaNF128UI.o
+a - s_roundToUI8.o
+a - s_roundToUI16.o
+a - s_roundToUI32.o
+a - s_roundToUI64.o
+a - s_roundToI8.o
+a - s_roundToI16.o
+a - s_roundToI32.o
+a - s_roundToI64.o
+a - s_normSubnormalF16Sig.o
+a - s_roundPackToF16.o
+a - s_normRoundPackToF16.o
+a - s_addMagsF16.o
+a - s_subMagsF16.o
+a - s_normSubnormalF32Sig.o
+a - s_roundPackToF32.o
+a - s_normRoundPackToF32.o
+a - s_addMagsF32.o
+a - s_subMagsF32.o
+a - s_normSubnormalF64Sig.o
+a - s_roundPackToF64.o
+a - s_normRoundPackToF64.o
+a - s_addMagsF64.o
+a - s_subMagsF64.o
+a - s_packToExtF80.o
+a - s_normSubnormalExtF80Sig.o
+a - s_roundPackToExtF80.o
+a - s_normRoundPackToExtF80.o
+a - s_addMagsExtF80.o
+a - s_subMagsExtF80.o
+a - s_normSubnormalF128Sig.o
+a - s_roundPackToF128.o
+a - s_normRoundPackToF128.o
+a - s_addMagsF128.o
+a - s_subMagsF128.o
+a - isNaN.o
+a - isSignalingNaN.o
+a - ui32_to_f16.o
+a - ui32_to_f32.o
+a - ui32_to_f64.o
+a - ui32_to_extF80.o
+a - ui32_to_f128.o
+a - ui64_to_f16.o
+a - ui64_to_f32.o
+a - ui64_to_f64.o
+a - ui64_to_extF80.o
+a - ui64_to_f128.o
+a - i32_to_f16.o
+a - i32_to_f32.o
+a - i32_to_f64.o
+a - i32_to_extF80.o
+a - i32_to_f128.o
+a - i64_to_f16.o
+a - i64_to_f32.o
+a - i64_to_f64.o
+a - i64_to_extF80.o
+a - i64_to_f128.o
+a - f16_to_ui8.o
+a - f16_to_ui16.o
+a - f16_to_ui32.o
+a - f16_to_ui64.o
+a - f16_to_i8.o
+a - f16_to_i16.o
+a - f16_to_i32.o
+a - f16_to_i64.o
+a - f16_to_ui8_r_minMag.o
+a - f16_to_ui16_r_minMag.o
+a - f16_to_ui32_r_minMag.o
+a - f16_to_ui64_r_minMag.o
+a - f16_to_i8_r_minMag.o
+a - f16_to_i16_r_minMag.o
+a - f16_to_i32_r_minMag.o
+a - f16_to_i64_r_minMag.o
+a - f16_to_f32.o
+a - f16_to_f64.o
+a - f16_to_extF80.o
+a - f16_getExp.o
+a - f16_getMant.o
+a - f16_roundToInt.o
+a - f16_class.o
+a - f16_compare.o
+a - f16_max.o
+a - f16_min.o
+a - f16_minmax.o
+a - f16_range.o
+a - f16_addsub.o
+a - f16_mul.o
+a - f16_mulAdd.o
+a - f16_div.o
+a - f16_sqrt.o
+a - f32_to_ui8.o
+a - f32_to_ui32.o
+a - f32_to_ui64.o
+a - f32_to_i8.o
+a - f32_to_i32.o
+a - f32_to_i64.o
+a - f32_to_ui8_r_minMag.o
+a - f32_to_ui32_r_minMag.o
+a - f32_to_ui64_r_minMag.o
+a - f32_to_i8_r_minMag.o
+a - f32_to_i32_r_minMag.o
+a - f32_to_i64_r_minMag.o
+a - f32_to_f16.o
+a - f32_to_f64.o
+a - f32_to_extF80.o
+a - f32_to_f128.o
+a - f32_getExp.o
+a - f32_getMant.o
+a - f32_roundToInt.o
+a - f32_class.o
+a - f32_compare.o
+a - f32_max.o
+a - f32_min.o
+a - f32_minmax.o
+a - f32_range.o
+a - f32_scalef.o
+a - f32_frc.o
+a - f32_addsub.o
+a - f32_mul.o
+a - f32_mulAdd.o
+a - f32_div.o
+a - f32_sqrt.o
+a - f64_to_ui32.o
+a - f64_to_ui64.o
+a - f64_to_i32.o
+a - f64_to_i64.o
+a - f64_to_ui32_r_minMag.o
+a - f64_to_ui64_r_minMag.o
+a - f64_to_i32_r_minMag.o
+a - f64_to_i64_r_minMag.o
+a - f64_to_f16.o
+a - f64_to_f32.o
+a - f64_to_extF80.o
+a - f64_to_f128.o
+a - f64_getExp.o
+a - f64_getMant.o
+a - f64_roundToInt.o
+a - f64_class.o
+a - f64_compare.o
+a - f64_max.o
+a - f64_min.o
+a - f64_minmax.o
+a - f64_range.o
+a - f64_scalef.o
+a - f64_frc.o
+a - f64_addsub.o
+a - f64_mul.o
+a - f64_mulAdd.o
+a - f64_div.o
+a - f64_sqrt.o
+a - extF80_to_ui32.o
+a - extF80_to_ui64.o
+a - extF80_to_i32.o
+a - extF80_to_i64.o
+a - extF80_to_ui32_r_minMag.o
+a - extF80_to_ui64_r_minMag.o
+a - extF80_to_i32_r_minMag.o
+a - extF80_to_i64_r_minMag.o
+a - extF80_to_f16.o
+a - extF80_to_f32.o
+a - extF80_to_f64.o
+a - extF80_to_f128.o
+a - extF80_roundToInt.o
+a - extF80_class.o
+a - extF80_compare.o
+a - extF80_extract.o
+a - extF80_scale.o
+a - extF80_addsub.o
+a - extF80_mul.o
+a - extF80_div.o
+a - extF80_rem.o
+a - extF80_sqrt.o
+a - f128_to_ui32.o
+a - f128_to_ui64.o
+a - f128_to_i32.o
+a - f128_to_i64.o
+a - f128_to_ui32_r_minMag.o
+a - f128_to_ui64_r_minMag.o
+a - f128_to_i32_r_minMag.o
+a - f128_to_i64_r_minMag.o
+a - f128_to_f32.o
+a - f128_to_extF80.o
+a - f128_to_f64.o
+a - f128_roundToInt.o
+a - f128_addsub.o
+a - f128_mul.o
+a - f128_mulAdd.o
+a - f128_div.o
+make[1]: Leaving directory '/home/dexoron/projects/pros/x16-LLVM/research/bochs/build/cpu/softfloat3e'
+echo done
+done
+/bin/sh ./libtool --mode=link --tag CXX g++ -std=gnu++11 -o bochs -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES      -DBX_SHARE_PATH='"/usr/local/share/bochs"'  -export-dynamic logio.o main.o config.o pc_system.o osdep.o plugin.o crc.o bxthread.o   \
+	iodev/libiodev.a iodev/display/libdisplay.a iodev/hdimage/libhdimage.a    \
+	 cpu/libcpu.a  cpu/cpudb/libcpudb.a \
+	 memory/libmemory.a gui/libgui.a \
+	  \
+	 cpu/fpu/libfpu.a cpu/softfloat3e/libsoftfloat.a \
+	 \
+	 \
+	 \
+	 \
+	 \
+	 \
+	
+g++ -std=gnu++11 -o bochs -g -O2 -D_FILE_OFFSET_BITS=64 -D_LARGE_FILES -DBX_SHARE_PATH=\"/usr/local/share/bochs\" logio.o main.o config.o pc_system.o osdep.o plugin.o crc.o bxthread.o -Wl,--export-dynamic  iodev/libiodev.a iodev/display/libdisplay.a iodev/hdimage/libhdimage.a cpu/libcpu.a cpu/cpudb/libcpudb.a memory/libmemory.a gui/libgui.a cpu/fpu/libfpu.a cpu/softfloat3e/libsoftfloat.a

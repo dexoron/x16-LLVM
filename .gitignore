@@ -2,3 +2,23 @@
 /test-results/
 __pycache__/
 *.pyc
+
+# Generated research artifacts; keep sources and small textual evidence.
+/research.zip
+/research/bochs/source/
+/research/bochs/build/
+/research/bochs/build386/
+/research/bochs/run/
+/research/bochs/run-os/
+/research/dcr/target/
+/research/**/target/
+/research/**/*.o
+/research/**/*.a
+/research/**/*.elf
+/research/**/*.bin
+/research/**/*.BIN
+/research/**/*.ple
+/research/**/*.PLE
+/research/**/*.img
+/research/**/*.ppm
+/research/**/qmp.sock

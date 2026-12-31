@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-30T19:28:02Z",
+  "profile": "debug",
+  "compiler": "./pros-cc",
+  "target": "",
+  "target_dir": "/home/dexoron/projects/pros/x16-LLVM/research/dcr/project/target/x86_64-unknown-linux-gnu/debug",
+  "artifact_path": "/home/dexoron/projects/pros/x16-LLVM/research/dcr/project/target/x86_64-unknown-linux-gnu/debug/dcrprobe.ple",
+  "artifact_kind": "bin"
+}

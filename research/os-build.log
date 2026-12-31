@@ -1,0 +1,23 @@
+[0m
+src/bootloader/boot.asm:79: warning: label `.MAIN' alone on a line without a colon might be in error [-w+label-orphan]
+src/bootloader/boot.asm:81: warning: label `.SECTORLOOP' alone on a line without a colon might be in error [-w+label-orphan]
+src/bootloader/boot.asm:108: warning: label `.SUCCESS' alone on a line without a colon might be in error [-w+label-orphan]
+mkfs.fat: Warning: lowercase labels might not work properly on some systems
+mkfs.fat 4.2 (2021-01-31)
+mkfs.fat: Warning: lowercase labels might not work properly on some systems
+mkfs.fat 4.2 (2021-01-31)
+mkfs.fat: Warning: lowercase labels might not work properly on some systems
+[0m
+programs/fetch.asm:1153: warning: uninitialized space declared in .text section: zeroing [-w+zeroing]
+programs/fetch.asm:1154: warning: uninitialized space declared in .text section: zeroing [-w+zeroing]
+programs/ed-common.inc:36: warning: uninitialized space declared in .text section: zeroing [-w+zeroing]
+programs/ed-common.inc:37: warning: uninitialized space declared in .text section: zeroing [-w+zeroing]
+programs/ed-common.inc:38: warning: uninitialized space declared in .text section: zeroing [-w+zeroing]
+programs/ed-common.inc:39: warning: uninitialized space declared in .text section: zeroing [-w+zeroing]
+programs/ed-common.inc:40: warning: uninitialized space declared in .text section: zeroing [-w+zeroing]
+programs/ed-common.inc:41: warning: uninitialized space declared in .text section: zeroing [-w+zeroing]
+programs/ed-common.inc:42: warning: uninitialized space declared in .text section: zeroing [-w+zeroing]
+programs/ed-common.inc:43: warning: uninitialized space declared in .text section: zeroing [-w+zeroing]
+programs/ed-commands.inc:197: warning: label `.to_next_line' alone on a line without a colon might be in error [-w+label-orphan]
+programs/ed-commands.inc:384: warning: label `.get_text_prelude' alone on a line without a colon might be in error [-w+label-orphan]
+[0m
