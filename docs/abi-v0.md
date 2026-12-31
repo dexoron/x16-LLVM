@@ -8,6 +8,10 @@ by `python3 -m unittest discover -s tests`.
 
 - EAX/ECX/EDX scratch; EBX/ESI/EDI/EBP preserved. DF clear at C boundaries.
 - ESP is a zero-extended segment offset; 16-byte alignment immediately before CALL.
+  The producer explicitly uses `-mstack-alignment=16`: with the other integer
+  flags alone, an independently checked O2 call used four-byte alignment even
+  though LLVM IR still reported S128. The six-level C/NASM sentinel regression
+  detects this mismatch; it must not be removed or relaxed.
 - Integers through 32 bits return EAX; 64 bits use EDX:EAX.
 - A tested three-int structure uses a hidden result pointer and `retl $4`.
   Other aggregate classes are not comprehensively qualified.

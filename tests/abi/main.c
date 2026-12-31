@@ -7,6 +7,7 @@ struct triple { int a, b, c; };
 extern struct triple transform(struct triple, int);
 extern int variadic(int, ...), c_target(int, int);
 extern int numeric_tests(void);
+extern int asm_check(void), asm_arguments(int, int);
 _Static_assert(sizeof(void *) == 4 && sizeof(long) == 4, "near ABI");
 _Static_assert(sizeof(long long) == 8 && _Alignof(long long) == 4, "wide ABI");
 _Static_assert(offsetof(struct triple, c) == 8, "aggregate layout");
@@ -32,6 +33,7 @@ int pros_main(const char *args) {
     if (pros_write_text("a", 256) != -2 || pros_write_text("a\0b",3) != -2) return 20;
     if (pros_version() != 1) return 21;
     if (numeric_tests()) return 22;
+    if (asm_check() || asm_arguments(3,4) != 13) return 24;
     if (pros_write_text("ABI OK\r\n",8)) return 23;
     return 0;
 }

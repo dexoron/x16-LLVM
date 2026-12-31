@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "x16-LLVM guest result v0",
+  "type": "object",
+  "required": ["result", "ready", "native_returns", "statuses", "load_bases", "debug", "command", "os_revision", "program", "emulator", "firmware", "cpu"],
+  "properties": {
+    "result": {"enum": ["pass", "boot-not-ready", "native-supervisor-failed", "missing-result-or-timeout", "incorrect-result", "native-return-failed", "load-base-test-failed"]},
+    "ready": {"type": "boolean"},
+    "native_returns": {"type": "integer", "minimum": 0},
+    "statuses": {"type": "array", "items": {"type": "integer", "minimum": 0, "maximum": 4294967295}},
+    "load_bases": {"type": "array", "items": {"type": "integer", "minimum": 0, "maximum": 65535}},
+    "debug": {"type": "string"},
+    "command": {"type": "array", "items": {"type": "string"}},
+    "elapsed_seconds": {"type": "number", "minimum": 0}
+  }
+}

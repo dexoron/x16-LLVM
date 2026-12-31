@@ -2,6 +2,7 @@
 import copy
 import hashlib
 import json
+import os
 from pathlib import Path
 import random
 import struct
@@ -174,5 +175,15 @@ class SDKTests(unittest.TestCase):
             target=self.out/('source'+suffix)
             run([ROOT/'tools/pros-clang',mode,source,'-o',target],capture_output=True)
             self.assertTrue(target.stat().st_size)
+
+    def test_environment_include_isolation(self):
+        (self.out/'host_only.h').write_text('#define HOST_ONLY 123\n')
+        source=self.out/'contamination.c'
+        source.write_text('#include <host_only.h>\nint x=HOST_ONLY;\n')
+        env=dict(os.environ, CPATH=str(self.out), C_INCLUDE_PATH=str(self.out))
+        result=subprocess.run([str(ROOT/'tools/pros-clang'),'-c',str(source),'-o',str(self.out/'leak.o')],
+                              capture_output=True,text=True,env=env)
+        self.assertNotEqual(result.returncode,0)
+        self.assertIn('host_only.h',result.stderr)
 
 if __name__ == '__main__': unittest.main()

@@ -44,6 +44,8 @@ python3 tests/run_abi.py
 python3 tests/harness/run_guest.py build/hello.ple --output test-results/hello-qemu
 # Existing research Bochs built for i386, if available:
 python3 tests/run_abi.py --emulator bochs --bochs research/bochs/build386/bochs
+# Run all implemented gates and leave a normal SDK + build/hello.ple:
+python3 scripts/check-sdk.py --bochs research/bochs/build386/bochs
 ```
 
 Guest images/logs/manifests are under ignored `test-results/`; the harness never

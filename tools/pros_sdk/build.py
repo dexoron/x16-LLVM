@@ -9,6 +9,10 @@ def build(poison=False):
     commit = run(['git', '-C', llvm, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
     if commit != VERSIONS['llvm_commit']:
         raise ValueError('compiler-rt source revision mismatch')
+    dirty = run(['git', '-C', llvm, 'status', '--porcelain', '--', 'compiler-rt/lib/builtins',
+                 'compiler-rt/LICENSE.TXT'], capture_output=True, text=True).stdout
+    if dirty:
+        raise ValueError('compiler-rt sources have local modifications')
     out = ROOT / 'build/sysroot/lib'
     out.mkdir(parents=True, exist_ok=True)
     objects = []
@@ -37,6 +41,8 @@ def build(poison=False):
     run(['llvm-ar', 'rcsD', archive, *objects])
     metadata = {'schema': 0, 'tools': versions, 'flags': FLAGS, 'llvm_commit': commit,
                 'poison_bss': poison, 'builtins': builtin_sources,
+                'builtin_headers': [record(p) for p in sorted((llvm/'compiler-rt/lib/builtins').glob('*.h'))],
+                'compiler_rt_license': record(llvm/'compiler-rt/LICENSE.TXT'),
                 'artifacts': [record(out / 'crt0.o'), record(archive)],
                 'sources': [record(p) for d in ('runtime','include','ld','tools/pros_sdk')
                             for p in sorted((ROOT / d).rglob('*'))

@@ -40,7 +40,7 @@ def prepare(program, out, osroot):
     first.write_text('0')
     for source, target in ((kernel, 'KERNEL.BIN'), (native, 'AUTOEXEC.BIN'), (program, 'TEST.PLE'), (off, 'CONF.DIR/XMS.CFG'), (first, 'CONF.DIR/FIRST_B.CFG')):
         run(['mcopy', '-o', '-i', disk, source, '::/' + target])
-    return disk, {'os_revision': revision, 'base_image': record(base), 'kernel': record(kernel),
+    return disk, {'os_revision': revision, 'base_image': record(base), 'prepared_image': record(disk), 'kernel': record(kernel),
                   'native_supervisor': record(native), 'program': record(program),
                   'configuration': {'xms': False, 'logo': False, 'first_boot': False}}
 
@@ -71,6 +71,9 @@ def execute(program, out, emulator, timeout, osroot, bochs=None):
         cpu = '486,-fpu'
     else:
         if not bochs: raise ValueError('--bochs executable is required')
+        build_config = bochs.parent / 'config.h'
+        if not build_config.exists() or not re.search(r'^#define BX_CPU_LEVEL 3\s*$', build_config.read_text(), re.M):
+            raise ValueError('Bochs qualification requires an independently verifiable CPU-level-3 build config.h')
         exe = str(bochs)
         firmware = ROOT / 'research/bochs/source/bochs/bios/BIOS-bochs-legacy'
         config = out / 'bochsrc'
@@ -104,7 +107,8 @@ pci: enabled=0
             except subprocess.TimeoutExpired: process.kill(); process.wait()
     statuses = re.findall(rb'~([0-9A-F]{8})~', data)
     bases = re.findall(rb'\^([0-9A-F]{4})\^', data)
-    result = {**evidence, 'emulator': record(exe), 'firmware': record(firmware), 'cpu': cpu,
+    result = {**evidence, 'emulator': record(exe), 'firmware': record(firmware),
+              'vga_firmware': record('/usr/share/qemu/vgabios-stdvga.bin'), 'cpu': cpu,
               'command': cmd, 'elapsed_seconds': round(time.monotonic() - started, 3),
               'ready': ready, 'native_returns': data.count(b'@A@') + data.count(b'@D@'),
               'statuses': [int(s, 16) for s in statuses],

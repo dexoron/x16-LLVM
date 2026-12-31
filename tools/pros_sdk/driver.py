@@ -20,7 +20,7 @@ def check_source(source, flags):
         kind = node.get('kind', '')
         typ = node.get('type', {}).get('qualType', '')
         import re
-        if (kind in ('GCCAsmStmt', 'MSAsmStmt', 'FileScopeAsmDecl') or
+        if (kind in ('GCCAsmStmt', 'MSAsmStmt', 'FileScopeAsmDecl', 'AtomicExpr') or
             node.get('tls') or node.get('castKind') == 'IntegralToPointer' or
             re.search(r'\b(float|double|__int128|_Atomic|_Complex)\b', typ)):
             raise ValueError(f'unsupported source feature: {kind} {typ}')
@@ -100,7 +100,8 @@ def main(argv=None):
     sdk_manifest = ROOT / 'build/sysroot/manifest.json'
     if not sdk_manifest.exists(): raise ValueError('build SDK first: python3 scripts/build-sdk.py')
     sdk = json.loads(sdk_manifest.read_text())
-    for item in sdk['artifacts'] + sdk['sources']:
+    for item in (sdk['artifacts'] + sdk['sources'] + sdk['builtins'] +
+                 sdk['builtin_headers'] + [sdk['compiler_rt_license']]):
         if digest(item['path']) != item['sha256']:
             raise ValueError('SDK changed; rebuild: ' + item['path'])
     with tempfile.TemporaryDirectory(prefix='pros-', dir=output.parent) as tmp:
@@ -149,5 +150,7 @@ def cli():
     try:
         main()
     except (ValueError, KeyError, OSError, UnicodeError, subprocess.CalledProcessError) as e:
-        print('pros-clang: ' + str(e), file=sys.stderr)
+        diagnostic = e.stderr if isinstance(e, subprocess.CalledProcessError) and e.stderr else str(e)
+        if isinstance(diagnostic, bytes): diagnostic = diagnostic.decode(errors='replace')
+        print('pros-clang: ' + diagnostic.rstrip(), file=sys.stderr)
         raise SystemExit(1)

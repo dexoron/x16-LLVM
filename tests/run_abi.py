@@ -8,7 +8,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 sys.path.insert(0, str(ROOT / 'tests/harness'))
-from pros_sdk.common import run
+from pros_sdk.common import VERSIONS, record, check_isa, run
 from run_guest import execute
 
 def oracle_source():
@@ -43,6 +43,13 @@ if __name__ == '__main__':
         numeric = out / 'numeric.c'
         numeric.write_text(oracle_source())
         objs = []
+        adapter = out / 'interop.o'
+        run(['nasm','-f','elf32',ROOT/'tests/abi/interop.asm','-o',adapter])
+        check_isa(adapter)
+        Path(str(adapter)+'.pros.json').write_text(json.dumps({
+            'schema': 0, 'target': VERSIONS['target'], 'object': record(adapter),
+            'reviewed_test_adapter': record(ROOT/'tests/abi/interop.asm')}))
+        objs.append(adapter)
         for source in (ROOT / 'tests/abi/main.c', ROOT / 'tests/abi/callee.c', numeric):
             obj = out / (source.stem + '.o')
             run([ROOT / 'tools/pros-clang', '-' + opt, '-c', source, '-o', obj])

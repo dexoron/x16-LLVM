@@ -9,7 +9,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[2]
 VERSIONS = json.loads((ROOT / 'toolchain/versions.json').read_text())
-FLAGS = ['-target', 'i386-unknown-none-elf', '-m16', '-march=i386',
+FLAGS = ['--no-default-config', '-target', 'i386-unknown-none-elf', '-m16', '-march=i386', '-mstack-alignment=16',
          '-ffreestanding', '-fno-builtin', '-fno-pic', '-fno-pie',
          '-fno-stack-protector', '-fno-unwind-tables',
          '-fno-asynchronous-unwind-tables', '-mno-sse', '-mno-mmx',
