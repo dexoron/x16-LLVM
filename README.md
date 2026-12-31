@@ -61,3 +61,9 @@ Exceptions license is in `third_party/llvm-project/compiler-rt/LICENSE.TXT`.
 Do not substitute a host compiler-rt archive. Windows/macOS hosts and physical
 hardware remain unqualified. Full asynchronous register preservation requires
 the separately scoped kernel work; wrappers cannot guarantee it.
+
+## License
+
+x16-LLVM is licensed under [Apache-2.0 WITH LLVM-exception](LICENSE).
+Third-party components retain their respective licenses and notices, including
+the LLVM submodule and compiler-rt.
