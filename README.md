@@ -1,0 +1,61 @@
+# x16-LLVM experimental SDK
+
+Initial freestanding **C integer** SDK for the original x16-PRos. Unmodified
+Clang/LLD 23.1.5, x86 `-m16`, ELF32-i386, checked PLE v1, one common 64 KiB
+CS/DS/SS segment, 80386 minimum. This is not a stable kernel ABI or hosted libc.
+
+On Linux, install Python 3, Clang/LLD/llvm-ar 23.1.5, NASM and GNU objdump.
+The LLVM sources at `third_party/llvm-project` must be pinned to
+`392dfff97d29b59d77e5cac6d4b6ef2585fe7117` for compiler-rt. The existing local
+submodule setup is preserved separately from implementation commits. For a
+fresh SDK clone without it:
+
+```sh
+git clone --branch llvmorg-23.1.5 --depth 1 https://github.com/llvm/llvm-project.git third_party/llvm-project
+python3 scripts/build-sdk.py
+tools/pros-clang -O2 examples/hello-c/main.c -o build/hello.ple
+```
+
+Copy `hello.ple` to the OS disk and launch it by name in the x16-PRos shell.
+Programs define `int pros_main(const char *args)` and can call
+`pros_write_text(text,length)`. No host include/library search is used.
+
+```c
+#include <pros/output.h>
+int pros_main(const char *args) {
+    (void)args;
+    return pros_write_text("Hello!\r\n", 8);
+}
+```
+
+Separate compilation: `tools/pros-clang -O2 -c main.c -o main.o`, then
+`tools/pros-clang main.o -o main.ple`; retain `main.o.pros.json` beside the object.
+`-E`, `-S`, `-MMD -MF file`, `@response-file` and `--pros-print-config` are
+implemented. Use `--pros-save-temps` to retain ELF/map/disassembly/input evidence
+and link manifest. A validation report is always written. Unsupported flags,
+host objects, inline assembly, float, TLS, PIC and LTO fail explicitly.
+
+Testing requires a built original OS at `../x16-PRos`, QEMU and mtools:
+
+```sh
+python3 scripts/build-sdk.py --test-poison-bss
+python3 -m unittest discover -s tests -p test_sdk.py -v
+python3 tests/run_abi.py
+python3 tests/harness/run_guest.py build/hello.ple --output test-results/hello-qemu
+# Existing research Bochs built for i386, if available:
+python3 tests/run_abi.py --emulator bochs --bochs research/bochs/build386/bochs
+```
+
+Guest images/logs/manifests are under ignored `test-results/`; the harness never
+edits OS sources or its disk. It configures a disposable copy for unattended
+boot and requires actual result **and native return**, twice at distinct bases.
+See [PROGRESS.md](PROGRESS.md), [ABI](docs/abi-v0.md),
+[producer contract](docs/elf-ple-contract-v0.md) and
+[environment restrictions](docs/environment-contract.md).
+
+No heap, files, blocking input, switching services, C++ or Rust driver yet.
+compiler-rt is built from unmodified LLVM sources; its Apache-2.0 with LLVM
+Exceptions license is in `third_party/llvm-project/compiler-rt/LICENSE.TXT`.
+Do not substitute a host compiler-rt archive. Windows/macOS hosts and physical
+hardware remain unqualified. Full asynchronous register preservation requires
+the separately scoped kernel work; wrappers cannot guarantee it.

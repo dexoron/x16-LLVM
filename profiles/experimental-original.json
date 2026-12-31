@@ -1,0 +1,13 @@
+{
+  "name": "experimental-original",
+  "abi": 0,
+  "cpu": "i386",
+  "segment_limit": 65536,
+  "image_limit": 57344,
+  "stack_bottom": 57344,
+  "initial_sp": 65534,
+  "argument_capacity": 256,
+  "services": ["bounded-text", "version", "native-return"],
+  "unsupported": ["switching-services", "system-heap", "float", "TLS", "PIC", "LTO", "C++", "Rust"],
+  "qualification": "experimental; stock firmware/handlers not generally certified"
+}

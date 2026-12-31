@@ -1,0 +1,4 @@
+name,int,selector,source,inputs,outputs,errors,preservation,pointer_bounds,switching,status
+text,0x21,AH=1,x16-PRos/src/kernel/features/api/api_output.asm:int21_handler/.print_white,DS:SI NUL string,none,no native error status,adapter PUSHAD and DS ES FS GS; normalizes ESP; DF clear,1..255 copied bytes plus NUL on private stack,no explicit schedule,experimental
+version,0x23,AH=0,x16-PRos/src/kernel/features/api/api_sys.asm:.get_version,none,AX=1; CF clear,none for pinned service,adapter captures low AX then restores PUSHAD and segments,none,no explicit schedule,experimental
+return,none,RETF,x16-PRos/src/kernel/features/sched.asm:sched_task_create_from_ple,original native far frame,task completion,no shell status,CRT restores saved loader context,SS:fffa far frame,exiting task resumes native parent,experimental

@@ -1,0 +1,9 @@
+divdi3
+moddi3
+udivdi3
+umoddi3
+udivmoddi4
+muldi3
+ashldi3
+ashrdi3
+lshrdi3

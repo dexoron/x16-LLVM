@@ -1,0 +1,8 @@
+{
+  "llvm": "23.1.5",
+  "llvm_commit": "392dfff97d29b59d77e5cac6d4b6ef2585fe7117",
+  "os_commit": "61f3902e5c4f64377a7341e7f865bb331eb15490",
+  "dcr_commit": "004ea1a0c15a6f04b5bde8c5e2f4f0e6991dcdcc",
+  "target": "i386-unknown-none-code16",
+  "data_layout": "e-m:e-p:32:32-p270:32:32-p271:32:32-p272:64:64-i128:128-f64:32:64-f80:32-n8:16:32-S128"
+}
