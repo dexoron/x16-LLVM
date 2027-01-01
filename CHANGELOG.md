@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Bounded private arena and initial C allocation/abort functions.
+- Opt-in C++17 constructors, reverse destruction and explicit destructor capacity.
+- Restricted Rust no_std/core builder, target-built ELF archives and alignment bridges.
+- Checked heap boundaries and initializer pointers, language/error-path regressions.
+- No complete STL/Rust alloc/std or stable kernel ABI claim.
+
 ## v0.1.0-experimental
 
 First working freestanding integer C milestone for the original x16-PRos.

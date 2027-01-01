@@ -1,0 +1,769 @@
+{
+  "scope": "selected bounded C runtime and opt-in language cases only",
+  "host_test_methods_passed": 16,
+  "rust_rejection_checks": [
+    "no atomic cfg/AtomicU32",
+    "unadapted external C call",
+    "selected floating instructions"
+  ],
+  "records": [
+    {
+      "suite": "arena",
+      "optimization": "O0",
+      "emulator": "qemu",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "6fa5154343bfdaa41d6102a58c7c467af2ae351063e2d6e1005dfac26c635d90",
+      "log": "test-results/extended-arena-O0-qemu/guest/result.json"
+    },
+    {
+      "suite": "arena",
+      "optimization": "O1",
+      "emulator": "qemu",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "caa6d1aba17b598e0153952bf68e4e9645733993468f83cc96e21b09a229ff45",
+      "log": "test-results/extended-arena-O1-qemu/guest/result.json"
+    },
+    {
+      "suite": "arena",
+      "optimization": "O2",
+      "emulator": "qemu",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "f7b7bc05037478d891a9e09442d4f1534f7889be6348bd4076b3d796c54ca695",
+      "log": "test-results/extended-arena-O2-qemu/guest/result.json"
+    },
+    {
+      "suite": "arena",
+      "optimization": "O3",
+      "emulator": "qemu",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "602044d190a96c78cbd3368980fee75bebdb7233954a3e7c30faafcc1157b72f",
+      "log": "test-results/extended-arena-O3-qemu/guest/result.json"
+    },
+    {
+      "suite": "arena",
+      "optimization": "Os",
+      "emulator": "qemu",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "de9d0d519467d51ab451a2c92715fc8ecb58acb7583607ea9175d6ac47358bf6",
+      "log": "test-results/extended-arena-Os-qemu/guest/result.json"
+    },
+    {
+      "suite": "arena",
+      "optimization": "Oz",
+      "emulator": "qemu",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "6faf58697feffc621fc5e546f9351b8c0b9ee60241feaafb29266ce0c4c3cc67",
+      "log": "test-results/extended-arena-Oz-qemu/guest/result.json"
+    },
+    {
+      "suite": "cxx",
+      "optimization": "O0",
+      "emulator": "qemu",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "8ecb264513021faacf07f041377178b07ff398e82fe58e483de20b0920160c13",
+      "log": "test-results/extended-cxx-O0-qemu/guest/result.json"
+    },
+    {
+      "suite": "cxx",
+      "optimization": "O1",
+      "emulator": "qemu",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "f7cbe9ed99fcf723fedd375e98ff1465d621e9cd98932dbf0c12baa88295f7fe",
+      "log": "test-results/extended-cxx-O1-qemu/guest/result.json"
+    },
+    {
+      "suite": "cxx",
+      "optimization": "O2",
+      "emulator": "qemu",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "f7cbe9ed99fcf723fedd375e98ff1465d621e9cd98932dbf0c12baa88295f7fe",
+      "log": "test-results/extended-cxx-O2-qemu/guest/result.json"
+    },
+    {
+      "suite": "cxx",
+      "optimization": "O3",
+      "emulator": "qemu",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "f7cbe9ed99fcf723fedd375e98ff1465d621e9cd98932dbf0c12baa88295f7fe",
+      "log": "test-results/extended-cxx-O3-qemu/guest/result.json"
+    },
+    {
+      "suite": "cxx",
+      "optimization": "Os",
+      "emulator": "qemu",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "a96a6bb1b92a2f9be07b296fb330e0af69ed1088b40df451f753b3d03643fe66",
+      "log": "test-results/extended-cxx-Os-qemu/guest/result.json"
+    },
+    {
+      "suite": "cxx",
+      "optimization": "Oz",
+      "emulator": "qemu",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "1eb559400e43917cd07542e62d28f6803ca1294f1dad32440cd1ed35f190ef2b",
+      "log": "test-results/extended-cxx-Oz-qemu/guest/result.json"
+    },
+    {
+      "suite": "rust",
+      "optimization": "O2",
+      "emulator": "qemu",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "17198cb34c434f3fb9e307fa4ba3de514f31f1849cb720f09728f4671fe5ce8a",
+      "log": "test-results/extended-rust-O2-qemu/guest/result.json"
+    },
+    {
+      "suite": "rust",
+      "optimization": "Os",
+      "emulator": "qemu",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "e6ff59b87495d5072f7f7acb66afa3ddacbd3ed79521e821cd0595c3e8021aa2",
+      "log": "test-results/extended-rust-Os-qemu/guest/result.json"
+    },
+    {
+      "suite": "rust",
+      "optimization": "Oz",
+      "emulator": "qemu",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "40f726cdde0edad169de3b190c86756e65c5d4d9578a7831427910599f6a914e",
+      "log": "test-results/extended-rust-Oz-qemu/guest/result.json"
+    },
+    {
+      "suite": "abi",
+      "optimization": "O0",
+      "emulator": "qemu",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "6c674e0c575e6ac3e90ba55c0fd8c234e24f39823e576f70a751dcc55467f5b2",
+      "log": "test-results/abi-O0-qemu/guest/result.json"
+    },
+    {
+      "suite": "abi",
+      "optimization": "O1",
+      "emulator": "qemu",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "5e91257c14f61ca2d95fe6bbb887dbafe98dd46cb62fea920375893a36ee6eb4",
+      "log": "test-results/abi-O1-qemu/guest/result.json"
+    },
+    {
+      "suite": "abi",
+      "optimization": "O2",
+      "emulator": "qemu",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "d73eb3fa2f78ced61a1e4656ae0aa2ea26b09812424289afb786e834c031a29d",
+      "log": "test-results/abi-O2-qemu/guest/result.json"
+    },
+    {
+      "suite": "abi",
+      "optimization": "O3",
+      "emulator": "qemu",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "e602ba9c169cc17db776acb57e6c1a8b13f653b1a26c02ae92b656dafeeb1d22",
+      "log": "test-results/abi-O3-qemu/guest/result.json"
+    },
+    {
+      "suite": "abi",
+      "optimization": "Os",
+      "emulator": "qemu",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "a092b854a5ac7bc5866396039bfcf8db66c7488886c1fe4231484a74c5cb38bc",
+      "log": "test-results/abi-Os-qemu/guest/result.json"
+    },
+    {
+      "suite": "abi",
+      "optimization": "Oz",
+      "emulator": "qemu",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "e931a15210bf5ccf358b4a621edbc84911dc0f4955325a753a4f2c1a03934abc",
+      "log": "test-results/abi-Oz-qemu/guest/result.json"
+    },
+    {
+      "suite": "cxx-exit",
+      "emulator": "qemu",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "native_returns": 2,
+      "program_sha256": "90040697b547a808104099a4d8555724715504de6a14d812873bd5f20191f24b",
+      "log": "test-results/cxx-exit-qemu/guest/result.json"
+    },
+    {
+      "suite": "cxx-capacity",
+      "emulator": "qemu",
+      "result": "incorrect-result",
+      "statuses": [
+        4294967289,
+        4294967289
+      ],
+      "native_returns": 2,
+      "program_sha256": "9281e71539cc46ea79ecbdde470d4263d439bb401e2bbdefe4154b4f922b15f1",
+      "log": "test-results/cxx-capacity-qemu/guest/result.json"
+    },
+    {
+      "suite": "rust-panic",
+      "emulator": "qemu",
+      "result": "incorrect-result",
+      "statuses": [
+        70,
+        70
+      ],
+      "native_returns": 2,
+      "program_sha256": "f8e37b3349109019145e1323f79cafceffd26791b94195760b8d43aced5b00ed",
+      "log": "test-results/rust-panic-qemu/guest/result.json"
+    },
+    {
+      "suite": "updated-hello",
+      "emulator": "qemu",
+      "result": "pass",
+      "program_sha256": "6c2ae903174b7b216abbb66d14e050d79fc05b82c22eff10e454181ca1ce79ae",
+      "log": "test-results/updated-hello-qemu/result.json"
+    },
+    {
+      "suite": "arena",
+      "optimization": "O0",
+      "emulator": "bochs",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "6fa5154343bfdaa41d6102a58c7c467af2ae351063e2d6e1005dfac26c635d90",
+      "log": "test-results/extended-arena-O0-bochs/guest/result.json"
+    },
+    {
+      "suite": "arena",
+      "optimization": "O1",
+      "emulator": "bochs",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "caa6d1aba17b598e0153952bf68e4e9645733993468f83cc96e21b09a229ff45",
+      "log": "test-results/extended-arena-O1-bochs/guest/result.json"
+    },
+    {
+      "suite": "arena",
+      "optimization": "O2",
+      "emulator": "bochs",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "aac49c8a154f87a269d36f2a5f3efa362d2ddb601c301d5f03e3f10f2b8dab87",
+      "log": "test-results/extended-arena-O2-bochs/guest/result.json"
+    },
+    {
+      "suite": "arena",
+      "optimization": "O3",
+      "emulator": "bochs",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "602044d190a96c78cbd3368980fee75bebdb7233954a3e7c30faafcc1157b72f",
+      "log": "test-results/extended-arena-O3-bochs/guest/result.json"
+    },
+    {
+      "suite": "arena",
+      "optimization": "Os",
+      "emulator": "bochs",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "de9d0d519467d51ab451a2c92715fc8ecb58acb7583607ea9175d6ac47358bf6",
+      "log": "test-results/extended-arena-Os-bochs/guest/result.json"
+    },
+    {
+      "suite": "arena",
+      "optimization": "Oz",
+      "emulator": "bochs",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "6faf58697feffc621fc5e546f9351b8c0b9ee60241feaafb29266ce0c4c3cc67",
+      "log": "test-results/extended-arena-Oz-bochs/guest/result.json"
+    },
+    {
+      "suite": "cxx",
+      "optimization": "O0",
+      "emulator": "bochs",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "8ecb264513021faacf07f041377178b07ff398e82fe58e483de20b0920160c13",
+      "log": "test-results/extended-cxx-O0-bochs/guest/result.json"
+    },
+    {
+      "suite": "cxx",
+      "optimization": "O1",
+      "emulator": "bochs",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "f7cbe9ed99fcf723fedd375e98ff1465d621e9cd98932dbf0c12baa88295f7fe",
+      "log": "test-results/extended-cxx-O1-bochs/guest/result.json"
+    },
+    {
+      "suite": "cxx",
+      "optimization": "O2",
+      "emulator": "bochs",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "2a629baf92959a898cf30975f685ce94d1e0d4975fb0170aaf18000566729bca",
+      "log": "test-results/extended-cxx-O2-bochs/guest/result.json"
+    },
+    {
+      "suite": "cxx",
+      "optimization": "O3",
+      "emulator": "bochs",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "f7cbe9ed99fcf723fedd375e98ff1465d621e9cd98932dbf0c12baa88295f7fe",
+      "log": "test-results/extended-cxx-O3-bochs/guest/result.json"
+    },
+    {
+      "suite": "cxx",
+      "optimization": "Os",
+      "emulator": "bochs",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "a96a6bb1b92a2f9be07b296fb330e0af69ed1088b40df451f753b3d03643fe66",
+      "log": "test-results/extended-cxx-Os-bochs/guest/result.json"
+    },
+    {
+      "suite": "cxx",
+      "optimization": "Oz",
+      "emulator": "bochs",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "1eb559400e43917cd07542e62d28f6803ca1294f1dad32440cd1ed35f190ef2b",
+      "log": "test-results/extended-cxx-Oz-bochs/guest/result.json"
+    },
+    {
+      "suite": "rust",
+      "optimization": "O2",
+      "emulator": "bochs",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "17198cb34c434f3fb9e307fa4ba3de514f31f1849cb720f09728f4671fe5ce8a",
+      "log": "test-results/extended-rust-O2-bochs/guest/result.json"
+    },
+    {
+      "suite": "rust",
+      "optimization": "Os",
+      "emulator": "bochs",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "e6ff59b87495d5072f7f7acb66afa3ddacbd3ed79521e821cd0595c3e8021aa2",
+      "log": "test-results/extended-rust-Os-bochs/guest/result.json"
+    },
+    {
+      "suite": "rust",
+      "optimization": "Oz",
+      "emulator": "bochs",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "40f726cdde0edad169de3b190c86756e65c5d4d9578a7831427910599f6a914e",
+      "log": "test-results/extended-rust-Oz-bochs/guest/result.json"
+    },
+    {
+      "suite": "abi",
+      "optimization": "O0",
+      "emulator": "bochs",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "6c674e0c575e6ac3e90ba55c0fd8c234e24f39823e576f70a751dcc55467f5b2",
+      "log": "test-results/abi-O0-bochs/guest/result.json"
+    },
+    {
+      "suite": "abi",
+      "optimization": "O1",
+      "emulator": "bochs",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "5e91257c14f61ca2d95fe6bbb887dbafe98dd46cb62fea920375893a36ee6eb4",
+      "log": "test-results/abi-O1-bochs/guest/result.json"
+    },
+    {
+      "suite": "abi",
+      "optimization": "O2",
+      "emulator": "bochs",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "d73eb3fa2f78ced61a1e4656ae0aa2ea26b09812424289afb786e834c031a29d",
+      "log": "test-results/abi-O2-bochs/guest/result.json"
+    },
+    {
+      "suite": "abi",
+      "optimization": "O3",
+      "emulator": "bochs",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "e602ba9c169cc17db776acb57e6c1a8b13f653b1a26c02ae92b656dafeeb1d22",
+      "log": "test-results/abi-O3-bochs/guest/result.json"
+    },
+    {
+      "suite": "abi",
+      "optimization": "Os",
+      "emulator": "bochs",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "a092b854a5ac7bc5866396039bfcf8db66c7488886c1fe4231484a74c5cb38bc",
+      "log": "test-results/abi-Os-bochs/guest/result.json"
+    },
+    {
+      "suite": "abi",
+      "optimization": "Oz",
+      "emulator": "bochs",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "load_bases": [
+        12549,
+        13061
+      ],
+      "program_sha256": "e931a15210bf5ccf358b4a621edbc84911dc0f4955325a753a4f2c1a03934abc",
+      "log": "test-results/abi-Oz-bochs/guest/result.json"
+    },
+    {
+      "suite": "cxx-exit",
+      "emulator": "bochs",
+      "result": "pass",
+      "statuses": [
+        0,
+        0
+      ],
+      "native_returns": 2,
+      "program_sha256": "90040697b547a808104099a4d8555724715504de6a14d812873bd5f20191f24b",
+      "log": "test-results/cxx-exit-bochs/guest/result.json"
+    },
+    {
+      "suite": "cxx-capacity",
+      "emulator": "bochs",
+      "result": "incorrect-result",
+      "statuses": [
+        4294967289,
+        4294967289
+      ],
+      "native_returns": 2,
+      "program_sha256": "9281e71539cc46ea79ecbdde470d4263d439bb401e2bbdefe4154b4f922b15f1",
+      "log": "test-results/cxx-capacity-bochs/guest/result.json"
+    },
+    {
+      "suite": "rust-panic",
+      "emulator": "bochs",
+      "result": "incorrect-result",
+      "statuses": [
+        70,
+        70
+      ],
+      "native_returns": 2,
+      "program_sha256": "f8e37b3349109019145e1323f79cafceffd26791b94195760b8d43aced5b00ed",
+      "log": "test-results/rust-panic-bochs/guest/result.json"
+    },
+    {
+      "suite": "updated-hello",
+      "emulator": "bochs",
+      "result": "pass",
+      "program_sha256": "6c2ae903174b7b216abbb66d14e050d79fc05b82c22eff10e454181ca1ce79ae",
+      "log": "test-results/updated-hello-bochs/result.json"
+    }
+  ]
+}

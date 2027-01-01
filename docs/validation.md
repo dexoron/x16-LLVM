@@ -47,3 +47,18 @@ prints the captured diagnostic, and the test verifies the missing header name.
 Still open: private arena, bounded argument edge cases, broader ABI/malformed
 input qualification, optional C++/Rust, packaging/integrations and complete
 asynchronous/kernel preservation. See PROGRESS for stage-specific scope.
+
+## A2/A4 continuation
+
+See [a2-a4-validation.json](a2-a4-validation.json) for the new C runtime, C++
+and Rust experiments. The earlier table is the historical first C milestone.
+Current implemented gates, including optional Rust, can be reproduced with:
+
+```sh
+python3 scripts/check-sdk.py --rust --bochs research/bochs/build386/bochs
+```
+
+This runs the bounded arena, C++ six-level matrix, Rust O2/Os/Oz matrix,
+termination/panic/capacity cases and rejection checks alongside C regressions.
+Rust and Bochs are explicit dependencies; no missing feature is counted as a
+passed test. Full stage gates and standard libraries remain incomplete.

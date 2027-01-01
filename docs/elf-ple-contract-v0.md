@@ -47,3 +47,23 @@ the final PLE; errors preserve an existing final output.
 Converter limits: <=16 MiB ELF, <=4096 sections, <=32 program headers and <=1 MiB
 per symbol table. It validates the closed format, not program memory safety,
 all possible addend roles or the OS loader's handling of external corrupt PLE.
+
+## A2/A4 admitted extensions
+
+The image/BSS end is now aligned to 16 and defines __heap_begin. Only the exact
+absolute boundary __heap_end=dff0 is admitted; relocation values to that symbol
+must equal dff0 and use R_386_16/R_386_32. A margin remains below e000. Other
+absolute address symbols still fail. The report includes actual heap capacity.
+
+A known .init_array section (SHT_INIT_ARRAY, SHF_ALLOC|SHF_WRITE) is admitted for
+C++ initializers, with a canonical empty PROGBITS variant when no constructors
+exist. The converter verifies start/end, size/alignment, code-range pointers
+and retained pointer relocation coverage for every slot. Other constructor,
+unwind, TLS or dynamic mechanisms are not supported.
+
+The producer now uses section GC while retaining init_array, and discards
+unneeded .eh_frame CFI metadata for its no-exceptions/panic-abort profile.
+Rust archives are admitted only through the explicit experimental opt-in,
+source builder, profile identity and hash sidecar. All members are parsed as
+ELF32-i386; only selected linked instructions are ISA-qualified. Standard
+memory references are redirected to documented Rust alignment bridges.

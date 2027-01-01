@@ -47,3 +47,21 @@ ctz use: i386 executes BSF; BMI hardware executes TZCNT with the same nonzero
 result. This is exercised by target-built compiler-rt division under Bochs
 i386. The scan is not a control-flow or memory-safety proof. Computed pointers,
 recursion, unsafe C and arbitrary interrupt handlers still require care.
+
+## A2/A4 extensions and Rust boundary
+
+The static image/BSS end is aligned to 16. The private allocator owns
+[__heap_begin=image_end,__heap_end=dff0); dff0..e000 remains a margin. Native
+entry frame offsets and C 16-byte outgoing alignment are unchanged.
+
+C++ uses this C/code16 ABI with exceptions/RTTI/thread-safe statics disabled.
+Constructor pointers are called with aligned ESP after BSS clear. Normal return
+and pros_exit run reverse registered destruction before restoring the loader.
+
+Stock Rust's none/code16 outbound calls align only to four bytes. Its selected
+integer/aggregate exports accept the stricter C caller alignment; outbound C
+calls MUST use runtime/rust/bridge.asm. The Rust bridge ingress accepts that
+four-byte stack, preserves EBP and the C callee-saved state, realigns ESP before
+calling C, then restores the original Rust stack. Arbitrary direct Rust→C ABI
+compatibility is not claimed. Source-built core atomic capability flags are
+zero, and floating instructions remain forbidden in linked programs.

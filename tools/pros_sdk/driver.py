@@ -34,6 +34,8 @@ def validate_object(path):
         raise ValueError('object lacks matching SDK provenance: ' + str(path))
     if not archive: check_isa(path)
     elif meta.get("language") != "rust": raise ValueError("only SDK-produced experimental Rust archives admitted")
+    elif meta.get('target_spec') != record(ROOT/'targets/rust/x16-pros-experimental.json'):
+        raise ValueError('Rust target specification changed; rebuild the archive')
     return meta
 
 def expand(args, depth=0):
@@ -49,12 +51,13 @@ def main(argv=None, cxx=False):
     args = expand(list(sys.argv[1:] if argv is None else argv))
     if args == ['--help'] or not args:
         print('pros-clang [--pros-profile=experimental-original] [-O0..-Oz] [-c|-S|-E] input.c|input.o ... -o output.ple\n'
-              'Only SDK-produced .o inputs are accepted; C11 integer-only, no LTO/PIC/C++/host libraries.\n'
+              'SDK-produced .o and opt-in Rust .a inputs; integer-only, no LTO/PIC/host libraries.\n'
+              '--pros-experimental-cxx for pros-clang++; --pros-experimental-rust for Rust archive links.\n'
               '--pros-print-config  --pros-save-temps  @response-file  -Ipath -Dname -MMD -MF file')
         return
     versions = check_tools()
     if args == ['--pros-print-config']:
-        print(json.dumps({'target': VERSIONS['target'], 'flags': FLAGS,
+        print(json.dumps({'target': VERSIONS['target'], 'flags': compiler_flags, 'language': 'c++' if cxx else 'c',
                           'profile': 'experimental-original', 'tools': versions}, indent=2))
         return
     sources, objects, flags = [], [], []

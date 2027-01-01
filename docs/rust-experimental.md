@@ -49,3 +49,10 @@ The example checks repr(C) aggregate return, integer calls, a core slice over
 C-owned storage, a bridged C callback and output. Panic calls the exit bridge
 with status 70 and returns to the native supervisor; no panic text/stdio exists.
 These are selected core operations, not qualification of all core APIs.
+
+A dynamic copy returning the copied length exercises the redirected memcpy
+bridge and checks all destination bytes. A void copy wrapper was also tried;
+LLVM lowered that intrinsic to a PC16 tail jump despite disable-tail-calls.
+The current converter rejects that lowering. This remains an unsupported input
+form; the tested length-returning copy uses an ordinary call. No PC16 support
+or whole-core compatibility is claimed.

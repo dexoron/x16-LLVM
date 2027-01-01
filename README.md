@@ -2,7 +2,8 @@
 
 First tagged milestone: **v0.1.0-experimental**. See [CHANGELOG.md](CHANGELOG.md).
 
-Initial freestanding **C integer** SDK for the original x16-PRos. Unmodified
+Freestanding **integer C SDK**, with opt-in C++17 and restricted Rust no_std/core experiments
+for the original x16-PRos. Unmodified
 Clang/LLD 23.1.5, x86 `-m16`, ELF32-i386, checked PLE v1, one common 64 KiB
 CS/DS/SS segment, 80386 minimum. This is not a stable kernel ABI or hosted libc.
 
@@ -55,7 +56,10 @@ See [PROGRESS.md](PROGRESS.md), [ABI](docs/abi-v0.md),
 [producer contract](docs/elf-ple-contract-v0.md) and
 [environment restrictions](docs/environment-contract.md).
 
-No heap, files, blocking input, switching services, C++ or Rust driver yet.
+A bounded private heap and initial C allocation functions are available. Files,
+blocking input, switching services, full libc/STL and Rust alloc/std remain
+unimplemented. See [standard runtime](docs/standard-runtime.md),
+[C++](docs/cxx-experimental.md) and [Rust](docs/rust-experimental.md).
 compiler-rt is built from unmodified LLVM sources; its Apache-2.0 with LLVM
 Exceptions license is in `third_party/llvm-project/compiler-rt/LICENSE.TXT`.
 Do not substitute a host compiler-rt archive. Windows/macOS hosts and physical
@@ -67,3 +71,27 @@ the separately scoped kernel work; wrappers cannot guarantee it.
 x16-LLVM is licensed under [Apache-2.0 WITH LLVM-exception](LICENSE).
 Third-party components retain their respective licenses and notices, including
 the LLVM submodule and compiler-rt.
+
+## Experimental language builds
+
+```sh
+python3 scripts/build-sdk.py
+tools/pros-clang++ --pros-experimental-cxx -O2 examples/cxx-basic/main.cpp examples/cxx-basic/other.cpp -o build/cxx.ple
+python3 scripts/build-rust.py examples/rust-no-std/Cargo.toml --opt 2 --output build/librust-example.a
+tools/pros-clang --pros-experimental-rust -O2 examples/rust-no-std/main.c build/librust-example.a -o build/rust.ple
+```
+
+Rust requires pinned rustc 1.100.1/rust-src and unstable bootstrap. It uses
+explicit stack-alignment bridges for Rust→C; direct unadapted external calls
+are rejected. This is a restricted no_std/core experiment, not general Rust
+ABI or std support. C++ has no exceptions, RTTI, STL or new/delete runtime.
+
+Additional test commands:
+
+```sh
+python3 tests/run_extended.py
+python3 tests/run_extended.py --languages rust --opts 2 s z
+python3 tests/run_language_failures.py
+python3 tests/check_rust_rejections.py
+# Repeat guest suites with --emulator bochs --bochs research/bochs/build386/bochs
+```

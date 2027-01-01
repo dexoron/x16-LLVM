@@ -28,3 +28,8 @@ pub extern "C" fn rust_message() -> i32 {
     let message = b"Rust core OK\r\n";
     unsafe { pros_rust_write_text(message.as_ptr(), message.len() as u32) }
 }
+#[no_mangle]
+pub unsafe extern "C" fn rust_copy(dst: *mut u8, src: *const u8, n: usize) -> usize {
+    core::ptr::copy_nonoverlapping(src,dst,n);
+    n
+}
