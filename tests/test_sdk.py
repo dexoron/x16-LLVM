@@ -176,6 +176,38 @@ class SDKTests(unittest.TestCase):
             run([ROOT/'tools/pros-clang',mode,source,'-o',target],capture_output=True)
             self.assertTrue(target.stat().st_size)
 
+    def test_cxx_opt_in_and_constructor_validation(self):
+        sources=[ROOT/'examples/cxx-basic/main.cpp',ROOT/'examples/cxx-basic/other.cpp']
+        ple=self.out/'cxx.ple'
+        command=[str(ROOT/'tools/pros-clang++'),'-O2',*map(str,sources),'-o',str(ple)]
+        rejected=subprocess.run(command,capture_output=True,text=True)
+        self.assertNotEqual(rejected.returncode,0)
+        run([ROOT/'tools/pros-clang++','--pros-experimental-cxx','-O2','--pros-save-temps',*sources,'-o',ple],capture_output=True)
+        data=ple.with_suffix('.elf').read_bytes()
+        manifest=json.loads(ple.with_suffix('.link.json').read_text())
+        elf=ELF(data)
+        init=next(x for x in elf.sections if x['name']=='.init_array')
+        self.assertEqual(init['size'],12)
+        self.assertTrue(convert(data,manifest)[0])
+        broken=bytearray(data)
+        struct.pack_into('<I',broken,init['offset'],0)
+        manifest['elf_sha256']=hashlib.sha256(broken).hexdigest()
+        with self.assertRaises(ValueError): convert(broken,manifest)
+
+    def test_heap_boundary_symbol_validation(self):
+        table_index,table=next(iter(self.elf.symbols.items()))
+        idx=next(i for i,sym in enumerate(table) if sym['name']=='__heap_end')
+        offset=self.elf.sections[table_index]['offset']+16*idx+4
+        self.rejects(self.changed(offset,'<I',0xe001))
+
+    def test_reject_cxx_unsupported_features(self):
+        for n,body in enumerate(('int f(){throw 1;}', 'float f(float x){return x+1;}')):
+            source=self.out/f'bad-cxx{n}.cpp'
+            source.write_text(body)
+            result=subprocess.run([str(ROOT/'tools/pros-clang++'),'--pros-experimental-cxx',
+                                   '-c',str(source),'-o',str(self.out/'bad-cxx.o')],capture_output=True)
+            self.assertNotEqual(result.returncode,0)
+
     def test_environment_include_isolation(self):
         (self.out/'host_only.h').write_text('#define HOST_ONLY 123\n')
         source=self.out/'contamination.c'

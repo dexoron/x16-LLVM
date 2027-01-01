@@ -16,16 +16,17 @@ def build(poison=False):
     out = ROOT / 'build/sysroot/lib'
     out.mkdir(parents=True, exist_ok=True)
     objects = []
-    for source in ('runtime/crt/crt0.asm', 'runtime/libpros/output.asm'):
+    for source in ('runtime/crt/crt0.asm', 'runtime/libpros/output.asm', 'runtime/arena/bounds.asm', 'runtime/rust/bridge.asm'):
         target = out / (Path(source).stem + '.o')
         run(['nasm', '-f', 'elf32', *(['-DPROS_TEST_POISON_BSS'] if poison else []), ROOT / source, '-o', target])
         check_isa(target)
         if target.stem != 'crt0':
             objects.append(target)
-    target = out / 'memory.o'
-    run(['clang', *FLAGS, '-O2', '-c', ROOT / 'runtime/minic/memory.c', '-o', target])
-    check_isa(target)
-    objects.append(target)
+    for name in ('runtime/minic/memory.c', 'runtime/arena/arena.c', 'runtime/minic/stdlib.c', 'runtime/cxx/terminate.c'):
+        target = out / (Path(name).stem + '.o')
+        run(['clang', *FLAGS, '-O0' if name.endswith('terminate.c') else '-O2', '-c', ROOT / name, '-o', target])
+        check_isa(target)
+        objects.append(target)
     builtin_sources = []
     for name in (ROOT / 'runtime/compiler-rt/builtins.list').read_text().split():
         source = llvm / 'compiler-rt/lib/builtins' / (name + '.c')

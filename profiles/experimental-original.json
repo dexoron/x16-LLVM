@@ -7,7 +7,26 @@
   "stack_bottom": 57344,
   "initial_sp": 65534,
   "argument_capacity": 256,
-  "services": ["bounded-text", "version", "native-return"],
-  "unsupported": ["switching-services", "system-heap", "float", "TLS", "PIC", "LTO", "C++", "Rust"],
-  "qualification": "experimental; stock firmware/handlers not generally certified"
+  "services": [
+    "bounded-text",
+    "version",
+    "native-return"
+  ],
+  "unsupported": [
+    "switching-services",
+    "system-heap",
+    "float",
+    "TLS",
+    "PIC",
+    "LTO",
+    "libc++/STL",
+    "Rust alloc/std",
+    "unadapted Rust-to-C calls"
+  ],
+  "qualification": "experimental; stock firmware/handlers not generally certified",
+  "heap_end": 57328,
+  "optional_languages": {
+    "cxx": "--pros-experimental-cxx; C++17 without STL/exceptions/RTTI",
+    "rust": "--pros-experimental-rust; integer core subset, bridged outbound C calls; opts 2/s/z"
+  }
 }

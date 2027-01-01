@@ -1,0 +1,3 @@
+#!/usr/bin/env python3
+from pros_sdk.driver import cli
+cli(cxx=True)

@@ -10,8 +10,8 @@ from .common import ROOT, FLAGS, VERSIONS, check_tools, check_isa, digest, recor
 from .convert import convert
 from .elf import ELF
 
-def check_source(source, flags):
-    tree = json.loads(run(['clang', *FLAGS, *flags, '-Xclang', '-ast-dump=json',
+def check_source(source, flags, compiler_flags=FLAGS):
+    tree = json.loads(run(['clang', *compiler_flags, *flags, '-Xclang', '-ast-dump=json',
                            '-fsyntax-only', source], capture_output=True, text=True).stdout)
     pending = [tree]
     while pending:
@@ -27,11 +27,13 @@ def check_source(source, flags):
         pending.extend(node.get('inner', []))
 
 def validate_object(path):
-    ELF(path.read_bytes(), expected_type=1)
+    archive = path.suffix == '.a'
+    if not archive: ELF(path.read_bytes(), expected_type=1)
     meta = json.loads(Path(str(path) + '.pros.json').read_text())
     if meta.get('schema') != 0 or meta.get('object') != record(path) or meta.get('target') != VERSIONS['target']:
         raise ValueError('object lacks matching SDK provenance: ' + str(path))
-    check_isa(path)
+    if not archive: check_isa(path)
+    elif meta.get("language") != "rust": raise ValueError("only SDK-produced experimental Rust archives admitted")
     return meta
 
 def expand(args, depth=0):
@@ -42,7 +44,8 @@ def expand(args, depth=0):
         result.extend(expand(shlex.split(Path(arg[1:]).read_text()), depth + 1) if arg.startswith('@') else [arg])
     return result
 
-def main(argv=None):
+def main(argv=None, cxx=False):
+    compiler_flags = ([f for f in FLAGS if not f.startswith('-std=')] + ['-x', 'c++', '-std=c++17', '-fno-exceptions', '-fno-rtti', '-fno-threadsafe-statics', '-nostdinc++']) if cxx else FLAGS
     args = expand(list(sys.argv[1:] if argv is None else argv))
     if args == ['--help'] or not args:
         print('pros-clang [--pros-profile=experimental-original] [-O0..-Oz] [-c|-S|-E] input.c|input.o ... -o output.ple\n'
@@ -56,6 +59,8 @@ def main(argv=None):
         return
     sources, objects, flags = [], [], []
     output, mode, save = None, None, False
+    opt_in = False
+    rust_opt_in = False
     i = 0
     while i < len(args):
         a = args[i]
@@ -68,6 +73,8 @@ def main(argv=None):
         elif a in ('-c', '-S', '-E'):
             if mode and mode != a: raise ValueError('conflicting compilation modes')
             mode = a
+        elif a == '--pros-experimental-rust': rust_opt_in = True
+        elif a == '--pros-experimental-cxx': opt_in = True
         elif a == '--pros-save-temps': save = True
         elif a == '--pros-profile=experimental-original': pass
         elif a in ('-O0','-O1','-O2','-O3','-Os','-Oz','-g','-g0','-Wall','-Wextra','-Werror','-pedantic',
@@ -75,10 +82,12 @@ def main(argv=None):
             flags.append(a)
         elif a.startswith(('-I', '-D', '-U')) and len(a) > 2:
             flags.append(a)
-        elif not a.startswith('-') and Path(a).suffix == '.c': sources.append(Path(a).resolve())
-        elif not a.startswith('-') and Path(a).suffix == '.o': objects.append(Path(a).resolve())
+        elif not a.startswith('-') and Path(a).suffix in (('.c', '.cpp', '.cc', '.cxx') if cxx else ('.c',)): sources.append(Path(a).resolve())
+        elif not a.startswith('-') and Path(a).suffix in ('.o', '.a'): objects.append(Path(a).resolve())
         else: raise ValueError('unsupported option/input: ' + a)
         i += 1
+    if cxx and not opt_in: raise ValueError('C++ requires --pros-experimental-cxx')
+    if cxx and any(f.startswith('-std=') for f in flags): raise ValueError('C++ profile fixes C++17')
     if not sources and not objects: raise ValueError('no inputs')
     if mode and (len(sources) != 1 or objects): raise ValueError('compile modes require one C source')
     if not mode and any(f in flags for f in ('-g', '-MD')):
@@ -89,12 +98,12 @@ def main(argv=None):
     if not mode and output.suffix.lower() != '.ple': raise ValueError('linked output must have .ple extension')
     if mode:
         if mode != '-E':
-            check_source(sources[0], flags)
-        run(['clang', *FLAGS, *flags, mode, sources[0], *(['-o', output] if output else [])])
+            check_source(sources[0], flags, compiler_flags)
+        run(['clang', *compiler_flags, *flags, mode, sources[0], *(['-o', output] if output else [])])
         if mode == '-c':
             check_isa(output)
             meta = {'schema': 0, 'object': record(output), 'source': record(sources[0]),
-                    'target': VERSIONS['target'], 'flags': FLAGS + flags, 'compiler': versions['clang']}
+                    'target': VERSIONS['target'], 'flags': compiler_flags + flags, 'language': 'c++' if cxx else 'c', 'compiler': versions['clang']}
             Path(str(output) + '.pros.json').write_text(json.dumps(meta, indent=2) + '\n')
         return
     sdk_manifest = ROOT / 'build/sysroot/manifest.json'
@@ -108,15 +117,17 @@ def main(argv=None):
         tmp = Path(tmp)
         for n, source in enumerate(sources):
             obj = tmp / f'input{n}.o'
-            main([*flags, '-c', str(source), '-o', str(obj)])
+            main([*(['--pros-experimental-cxx'] if cxx else []), *flags, '-c', str(source), '-o', str(obj)], cxx=cxx)
             objects.append(obj)
-        for obj in objects: validate_object(obj)
+        for obj in objects:
+            if obj.suffix == '.a' and not rust_opt_in: raise ValueError('Rust archive requires --pros-experimental-rust')
+            validate_object(obj)
         elf = tmp / 'app.elf'
         mapfile = tmp / 'app.map'
         script = ROOT / 'ld/pros-single.ld'
         lib = ROOT / 'build/sysroot/lib'
         link = ['ld.lld', '-m', 'elf_i386', '-static', '--no-undefined', '--emit-relocs',
-                '--build-id=none', '-T', script, '-Map=' + str(mapfile), lib / 'crt0.o', *objects,
+                '--build-id=none', '--gc-sections', '-T', script, '-Map=' + str(mapfile), lib / 'crt0.o', *objects,
                 lib / 'libpros.a', '-o', elf]
         run(link)
         listing = check_isa(elf)
@@ -126,7 +137,7 @@ def main(argv=None):
         import shutil
         copied = []
         for n, obj in enumerate(objects):
-            dest = keep / f'input{n}.o'
+            dest = keep / (f'input{n}' + obj.suffix)
             shutil.copyfile(obj, dest)
             copied.append(dest)
         manifest = {'schema': 0, 'profile': 'experimental-original', 'elf_sha256': digest(elf),
@@ -146,9 +157,9 @@ def main(argv=None):
         os.replace(staging, output)
         print(f'{output}: {len(ple)} bytes; image={report["image_end"]}, stack reserve=8192')
 
-def cli():
+def cli(cxx=False):
     try:
-        main()
+        main(cxx=cxx)
     except (ValueError, KeyError, OSError, UnicodeError, subprocess.CalledProcessError) as e:
         diagnostic = e.stderr if isinstance(e, subprocess.CalledProcessError) and e.stderr else str(e)
         if isinstance(diagnostic, bytes): diagnostic = diagnostic.decode(errors='replace')

@@ -1,7 +1,7 @@
 BITS 16
 SECTION .text.start progbits alloc exec nowrite
 global _start, pros_exit
-extern pros_main, __bss_start, __bss_end
+extern pros_main, __bss_start, __bss_end, __init_array_start, __init_array_end, pros_finalize
 _start:
     ; Native frame remains at SS:fffa; all private saves live above C stack.
     movzx esp, sp
@@ -69,6 +69,15 @@ _start:
     rep stosb
     mov dword [0xe000], 0x51ac0ffe
     and esp, -16
+    mov esi, __init_array_start
+    mov edi, __init_array_end
+.next_init:
+    cmp esi, edi
+    jae .initialized
+    call dword [esi]
+    add esi, 4
+    jmp .next_init
+.initialized:
     sub esp, 16
     mov dword [ss:esp], arguments
     call dword pros_main
@@ -80,6 +89,10 @@ _start:
 pros_exit:
     mov eax, [ss:esp+4]
 finish:
+    mov ebx, eax
+    and esp, -16
+    call dword pros_finalize
+    mov eax, ebx
     ; Debug-only result frame used by the harness. No native exit-status ABI.
     cmp dword [cs:0xe000], 0x51ac0ffe
     je .status

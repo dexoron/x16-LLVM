@@ -1,7 +1,14 @@
 #ifndef PROS_STARTUP_H
 #define PROS_STARTUP_H
-/* args is a private NUL-terminated copy, at most 255 bytes. */
+#ifdef __cplusplus
+extern "C" {
+#define PROS_NORETURN [[noreturn]]
+#else
+#define PROS_NORETURN _Noreturn
+#endif
 int pros_main(const char *args);
-/* A status is a test/debug result, not a native shell exit code. */
-_Noreturn void pros_exit(int status);
+PROS_NORETURN void pros_exit(int status);
+#ifdef __cplusplus
+}
+#endif
 #endif

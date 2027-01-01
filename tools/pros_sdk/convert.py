@@ -32,12 +32,12 @@ def convert(data, manifest):
         if not s['flags'] & 2:
             require(s['type'] in (0, 1, 2, 3, 9), 'unsupported nonallocated section type')
             continue
-        require(s['name'] in ('.text', '.rodata', '.data', '.bss'), 'unsupported allocated section')
-        expected = {'.text': (1, 6), '.rodata': (1, 2), '.data': (1, 3), '.bss': (8, 3)}[s['name']]
+        require(s['name'] in ('.text', '.rodata', '.data', '.bss', '.init_array'), 'unsupported allocated section '+s['name'])
+        expected = {'.text': (1, 6), '.rodata': (1, 2), '.data': (1, 3), '.bss': (8, 3), '.init_array': (14 if s['size'] else 1, 3 if s['size'] else 2)}[s['name']]
         flags = s['flags']
         if s['name'] == '.rodata' and flags in (0x12, 0x32):
             flags = 2  # LLD's immutable SHF_MERGE / SHF_STRINGS output.
-        require((s['type'], flags) == expected, 'invalid allocated section flags/type')
+        require((s['type'], flags) == expected, f'invalid allocated section flags/type {s["name"]} {s["type"]} {s["flags"]}')
         a, b = s['addr'], s['addr'] + s['size']
         require(0x10 <= a <= b <= 0xe000, 'image/stack/null collision')
         require(not s['align'] or a % s['align'] == 0, 'section address misalignment')
@@ -85,7 +85,7 @@ def convert(data, manifest):
     symbols = [sym for table in elf.symbols.values() for sym in table]
     for sym in symbols[1:]:
         require(sym['section'] != 0 or not sym['name'], 'undefined symbol')
-        require(sym['section'] != 0xfff1 or sym['info'] & 15 == 4, 'absolute address symbols are unsupported')
+        require(sym['section'] != 0xfff1 or (sym['info'] & 15 == 4 or (sym['name'] == '__heap_end' and sym['value'] == 0xdff0)), 'absolute address symbols are unsupported')
         if sym['section'] and sym['section'] < 0xff00:
             s = elf.index(sym['section'])
             if s['flags'] & 2:
@@ -97,6 +97,9 @@ def convert(data, manifest):
     require(bss and named['__bss_start'] == bss['addr'] and
             named['__bss_end'] == bss['addr'] + bss['size'] and
             named['__image_end'] == end and named['_start'] == elf.entry, 'layout symbols disagree')
+    require(named.get('__heap_begin') == end and named.get('__heap_end') == 0xdff0 and end <= 0xdff0, 'heap layout disagrees')
+    init = next(s for s in sections if s['name'] == '.init_array')
+    require(init['size'] % 4 == 0 and init['addr'] % 4 == 0 and named.get('__init_array_start') == init['addr'] and named.get('__init_array_end') == init['addr']+init['size'], 'invalid initializer array')
     seen = set()
     count = 0
     for r in sections:
@@ -115,6 +118,10 @@ def convert(data, manifest):
             require(not any(place + i in seen for i in range(width)), 'overlapping relocations')
             seen.update(range(place, place + width))
             sym = table[idx]
+            if sym['section'] == 0xfff1:
+                require(sym['name'] == '__heap_end' and kind in (1,20) and int.from_bytes(payload[place:place+width], 'little') == 0xdff0, 'unsupported absolute heap boundary')
+                count += 1
+                continue
             require(0 < sym['section'] < len(sections), 'relocation needs same-segment symbol')
             s = sections[sym['section']]
             require(s['flags'] & 2, 'relocation to nonallocated symbol')
@@ -128,8 +135,12 @@ def convert(data, manifest):
                 # Section-symbol addends may select any byte or one-past that section.
                 # Named symbol addends stay inside its declared extent, or must be zero.
                 limit = s['addr'] + s['size'] if sym['info'] & 15 == 3 else sym['value'] + sym['size']
-                require(0x10 <= sym['value'] <= value <= limit <= end, 'absolute offset/addend outside symbol extent')
+                require(0x10 <= sym['value'] <= value <= limit <= end, f'absolute offset/addend outside symbol extent: {sym["name"]} S={sym["value"]:x} V={value:x} limit={limit:x}')
             count += 1
+    for place in range(init['addr'], init['addr']+init['size'], 4):
+        require(all(place+i in seen for i in range(4)), 'initializer lacks retained pointer relocation')
+        fn = int.from_bytes(payload[place:place+4], 'little')
+        require(text['addr'] <= fn < text['addr']+text['size'], 'initializer outside code')
     require(count, 'missing retained relocations')
     header = bytearray(0x1050)
     struct.pack_into('<3sB6H', header, 0, b'PLE', 1, 1, 0, elf.entry, 0, 0xfffe, 1)
@@ -142,7 +153,7 @@ def convert(data, manifest):
     arena = (len(ple) + 15) // 16 + 0x1000
     require(arena <= 0x7000 and 0x1050 // 16 + 0x1000 <= arena, 'loader arena overflow')
     report = {'schema': 0, 'profile': manifest['profile'], 'entry': elf.entry,
-              'image_end': end, 'stack_bottom': 0xe000, 'stack_reservation': 8192,
+              'image_end': end, 'heap_begin': end, 'heap_end': 0xdff0, 'heap_capacity': 0xdff0-end, 'stack_bottom': 0xe000, 'stack_reservation': 8192,
               'loader_arena_paragraphs': arena, 'relocations': count,
               'sections': {s['name']: s['size'] for s in allocated},
               'ple_sha256': hashlib.sha256(ple).hexdigest()}
