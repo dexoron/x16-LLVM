@@ -85,3 +85,10 @@ rejects AtomicU32, direct unadapted Rust-to-C calls and selected floating code.
 Poisoned-BSS arena/C++ O2 checks passed on Bochs. Exact program hashes and log
 paths are in docs/a2-a4-validation.json. Initial C regressions were rerun, not
 inferred from earlier results.
+
+## v0.2.0-experimental release
+
+The bounded runtime and opt-in language milestone is tagged as experimental.
+Per-language setup/build/run instructions and support limits are collected in
+[docs/usage-ru.md](docs/usage-ru.md). This tag does not close all A0–A5 gates,
+change the kernel/IRQ qualification, or add STL/Rust alloc/std support.

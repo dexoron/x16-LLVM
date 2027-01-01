@@ -1,11 +1,13 @@
 # Changelog
 
-## Unreleased
+## v0.2.0-experimental
 
 - Bounded private arena and initial C allocation/abort functions.
 - Opt-in C++17 constructors, reverse destruction and explicit destructor capacity.
 - Restricted Rust no_std/core builder, target-built ELF archives and alignment bridges.
 - Checked heap boundaries and initializer pointers, language/error-path regressions.
+- Per-language Russian usage guide with setup, builds, execution and explicit supported/unsupported features.
+- 16 host tests and 50 recorded guest outcomes match expectations on QEMU/Bochs.
 - No complete STL/Rust alloc/std or stable kernel ABI claim.
 
 ## v0.1.0-experimental

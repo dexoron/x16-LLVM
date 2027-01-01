@@ -1,6 +1,8 @@
 # x16-LLVM experimental SDK
 
-First tagged milestone: **v0.1.0-experimental**. See [CHANGELOG.md](CHANGELOG.md).
+Current experimental tag: **v0.2.0-experimental**. See [CHANGELOG.md](CHANGELOG.md).
+
+**[Инструкция на русском: C, C++, Rust — сборка, запуск, что работает и что нет](docs/usage-ru.md).**
 
 Freestanding **integer C SDK**, with opt-in C++17 and restricted Rust no_std/core experiments
 for the original x16-PRos. Unmodified
